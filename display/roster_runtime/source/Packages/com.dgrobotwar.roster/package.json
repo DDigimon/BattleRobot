@@ -1,0 +1,7 @@
+{
+  "name": "com.dgrobotwar.roster",
+  "version": "1.0.0",
+  "displayName": "DG Robot War Roster",
+  "unity": "2022.3",
+  "description": "Arrow-key drive and four visual action slots for the eight roster models."
+}

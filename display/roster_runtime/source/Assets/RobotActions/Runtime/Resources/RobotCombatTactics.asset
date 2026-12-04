@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db920e62f70f420bb33c771449926fa4, type: 3}
+  m_Name: RobotCombatTactics
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraph
+  Graphs:
+  - rid: 8575498053023432704
+  m_DebugInfo: {fileID: 0}
+  m_WasCompileWithPlaceholderNode: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 8575498053023432704
+      type: {class: BehaviorGraphModule, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        AuthoringAssetID:
+          m_Value0: 0
+          m_Value1: 0
+        m_DebugInfo: {fileID: 0}
+        BlackboardReference:
+          rid: 8575498053023432705
+        BlackboardGroupReferences: []
+        Root:
+          rid: 8575498053023432706
+        m_VersionTimestamp: 0
+    - rid: 8575498053023432705
+      type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        m_Blackboard:
+          rid: 8575498053023432707
+        m_Source: {fileID: 0}
+    - rid: 8575498053023432706
+      type: {class: CombatPriorityNode, ns: DGRobotWar.Actions, asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 23168094307631433
+          m_Value1: 0
+        Graph:
+          rid: -2
+        m_Parent:
+          rid: -2
+        m_Children:
+        - rid: 8575498053023432708
+        - rid: 8575498053023432709
+        - rid: 8575498053023432710
+        - rid: 8575498053023432711
+        - rid: 8575498053023432712
+        - rid: 8575498053023432713
+        - rid: 8575498053023432714
+        m_RegisteredObservers: []
+    - rid: 8575498053023432707
+      type: {class: Blackboard, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        m_Variables: []
+    - rid: 8575498053023432708
+      type: {class: CombatBranchNode, ns: DGRobotWar.Actions, asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 23168094307631433
+          m_Value1: 1
+        Graph:
+          rid: -2
+        m_Parent:
+          rid: 8575498053023432706
+        Branch: 0
+    - rid: 8575498053023432709
+      type: {class: CombatBranchNode, ns: DGRobotWar.Actions, asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 23168094307631433
+          m_Value1: 2
+        Graph:
+          rid: -2
+        m_Parent:
+          rid: 8575498053023432706
+        Branch: 1
+    - rid: 8575498053023432710
+      type: {class: CombatBranchNode, ns: DGRobotWar.Actions, asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 23168094307631433
+          m_Value1: 3
+        Graph:
+          rid: -2
+        m_Parent:
+          rid: 8575498053023432706
+        Branch: 2
+    - rid: 8575498053023432711
+      type: {class: CombatBranchNode, ns: DGRobotWar.Actions, asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 23168094307631433
+          m_Value1: 4
+        Graph:
+          rid: -2
+        m_Parent:
+          rid: 8575498053023432706
+        Branch: 3
+    - rid: 8575498053023432712
+      type: {class: CombatBranchNode, ns: DGRobotWar.Actions, asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 23168094307631433
+          m_Value1: 5
+        Graph:
+          rid: -2
+        m_Parent:
+          rid: 8575498053023432706
+        Branch: 4
+    - rid: 8575498053023432713
+      type: {class: CombatBranchNode, ns: DGRobotWar.Actions, asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 23168094307631433
+          m_Value1: 6
+        Graph:
+          rid: -2
+        m_Parent:
+          rid: 8575498053023432706
+        Branch: 5
+    - rid: 8575498053023432714
+      type: {class: CombatBranchNode, ns: DGRobotWar.Actions, asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 23168094307631433
+          m_Value1: 7
+        Graph:
+          rid: -2
+        m_Parent:
+          rid: 8575498053023432706
+        Branch: 6

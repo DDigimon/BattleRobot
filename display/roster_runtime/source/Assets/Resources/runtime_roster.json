@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "battery_defaults_sha256": "63970ff88e7eb068208ecb44cd6075ff5324928c0957a9a7e9f4756231c2833a",
+  "tuning_defaults_sha256": "6ef813decdb85ad3352b7ba575efaa543b1078aedda75ec31c024569acc6a939",
+  "robots": [
+    {
+      "id": "chaos2",
+      "mass": {
+        "reference_total_mass_kg": 79.4,
+        "reference_battery_mass_kg": 6.0
+      },
+      "drive_speed_m_s": 1.2,
+      "turn_speed_deg_s": 90,
+      "modes": [
+        "cycle",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "weapon_rpm": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "behemoth",
+      "mass": {
+        "reference_total_mass_kg": 110.0,
+        "reference_battery_mass_kg": 6.0
+      },
+      "drive_speed_m_s": 1.2,
+      "turn_speed_deg_s": 90,
+      "modes": [
+        "cycle",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "weapon_rpm": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "huge",
+      "mass": {
+        "reference_total_mass_kg": 113.4,
+        "reference_battery_mass_kg": 6.0
+      },
+      "drive_speed_m_s": 1.2,
+      "turn_speed_deg_s": 90,
+      "modes": [
+        "toggle",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "weapon_rpm": [
+        360,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "hypno_disc",
+      "mass": {
+        "reference_total_mass_kg": 79.2,
+        "reference_battery_mass_kg": 6.0
+      },
+      "drive_speed_m_s": 1.2,
+      "turn_speed_deg_s": 90,
+      "modes": [
+        "toggle",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "weapon_rpm": [
+        450,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "minotaur",
+      "mass": {
+        "reference_total_mass_kg": 113.4,
+        "reference_battery_mass_kg": 6.0
+      },
+      "drive_speed_m_s": 1.2,
+      "turn_speed_deg_s": 90,
+      "modes": [
+        "toggle",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "weapon_rpm": [
+        600,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pussycat",
+      "mass": {
+        "reference_total_mass_kg": 97.0,
+        "reference_battery_mass_kg": 6.0
+      },
+      "drive_speed_m_s": 1.2,
+      "turn_speed_deg_s": 90,
+      "modes": [
+        "toggle",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "weapon_rpm": [
+        450,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "razer",
+      "mass": {
+        "reference_total_mass_kg": 96.0,
+        "reference_battery_mass_kg": 6.0
+      },
+      "drive_speed_m_s": 1.2,
+      "turn_speed_deg_s": 90,
+      "modes": [
+        "cycle",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "weapon_rpm": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "sawblaze",
+      "mass": {
+        "reference_total_mass_kg": 113.4,
+        "reference_battery_mass_kg": 6.0
+      },
+      "drive_speed_m_s": 1.2,
+      "turn_speed_deg_s": 90,
+      "modes": [
+        "cycle",
+        "toggle",
+        "empty",
+        "empty"
+      ],
+      "weapon_rpm": [
+        0,
+        600,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "shatter",
+      "mass": {
+        "reference_total_mass_kg": 113.4,
+        "reference_battery_mass_kg": 6.0
+      },
+      "drive_speed_m_s": 1.2,
+      "turn_speed_deg_s": 90,
+      "modes": [
+        "cycle",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "weapon_rpm": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tombstone",
+      "mass": {
+        "reference_total_mass_kg": 113.4,
+        "reference_battery_mass_kg": 6.0
+      },
+      "drive_speed_m_s": 1.2,
+      "turn_speed_deg_s": 90,
+      "modes": [
+        "toggle",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "weapon_rpm": [
+        360,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

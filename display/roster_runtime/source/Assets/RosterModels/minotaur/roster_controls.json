@@ -1,0 +1,20 @@
+{
+  "assetId": "minotaur",
+  "displayName": "Minotaur",
+  "maxLinearSpeed": 1,
+  "maxTurnSpeed": 90,
+  "wheelNodes": [
+    "drive_left",
+    "drive_right"
+  ],
+  "actions": [
+    {
+      "key": "Q",
+      "node": "front_drum",
+      "kind": "spin",
+      "axis": "Y",
+      "amplitude": 420,
+      "label": "Transverse drum"
+    }
+  ]
+}

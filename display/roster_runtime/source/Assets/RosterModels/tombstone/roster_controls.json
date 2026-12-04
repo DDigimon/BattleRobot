@@ -1,0 +1,20 @@
+{
+  "assetId": "tombstone",
+  "displayName": "Tombstone",
+  "maxLinearSpeed": 1,
+  "maxTurnSpeed": 90,
+  "wheelNodes": [
+    "drive_left",
+    "drive_right"
+  ],
+  "actions": [
+    {
+      "key": "Q",
+      "node": "horizontal_bar",
+      "kind": "spin",
+      "axis": "Z",
+      "amplitude": 320,
+      "label": "Horizontal bar"
+    }
+  ]
+}

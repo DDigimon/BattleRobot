@@ -1,0 +1,22 @@
+{
+  "assetId": "shatter",
+  "displayName": "Shatter!",
+  "maxLinearSpeed": 1,
+  "maxTurnSpeed": 90,
+  "wheelNodes": [
+    "drive_left",
+    "drive_right",
+    "front_left",
+    "front_right"
+  ],
+  "actions": [
+    {
+      "key": "Q",
+      "node": "overhead_arm",
+      "kind": "swing",
+      "axis": "Y",
+      "amplitude": 96,
+      "label": "Overhead hammer swing"
+    }
+  ]
+}

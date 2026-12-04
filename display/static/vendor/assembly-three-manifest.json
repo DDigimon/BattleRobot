@@ -1,0 +1,9 @@
+{
+  "package": "three",
+  "version": "0.187.0",
+  "bundler": "esbuild@0.28.2",
+  "license": "MIT",
+  "source": "https://github.com/mrdoob/three.js",
+  "bytes": 817766,
+  "sha256": "ee4d565451ec4a74e71cce27bcff27776026cf9ab5fab11de3dad0a43592c8d6"
+}

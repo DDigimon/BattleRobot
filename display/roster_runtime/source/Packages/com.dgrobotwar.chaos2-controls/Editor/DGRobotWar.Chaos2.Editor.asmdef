@@ -1,0 +1,7 @@
+{
+  "name": "DGRobotWar.Chaos2.Editor",
+  "rootNamespace": "DGRobotWar.Chaos2.Editor",
+  "references": ["DGRobotWar.Chaos2.Runtime"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

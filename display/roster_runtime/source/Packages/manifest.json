@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.inspiaaa.unityhfsm": "https://github.com/Inspiaaa/UnityHFSM.git#270e954ed07b882b5feb154110492789829e8c31",
+    "com.unity.behavior": "1.0.17",
+    "com.crashkonijn.goap": "https://github.com/crashkonijn/GOAP.git?path=/Package#b9409d7537cf0bba3f6075fe4cc6472f135c522a"
+  }
+}

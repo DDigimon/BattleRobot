@@ -1,0 +1,31 @@
+--- a/Assets/Scripts/WarsBattleRuntime.cs
++++ b/Assets/Scripts/WarsBattleRuntime.cs
+@@ -15,7 +15,9 @@
+     {
+         public const int ActiveLimitSeconds = 180;
+         const int MicrosecondsPerSecond = 1_000_000;
+-        const long ActiveLimitMicroseconds = ActiveLimitSeconds * MicrosecondsPerSecond;
++        public const int DuelActiveLimitSeconds = 360;
++        int CurrentActiveLimitSeconds => ExternalAgentRed ? DuelActiveLimitSeconds : ActiveLimitSeconds;
++        long ActiveLimitMicroseconds => CurrentActiveLimitSeconds * (long)MicrosecondsPerSecond;
+         public RosterRobot[] RedRobots = Array.Empty<RosterRobot>();
+         public RosterPlayerBridge Bridge;
+         public RosterRobot Blue { get; private set; }
+@@ -160,7 +162,7 @@
+             return health.TryGetValue(robot.Id, out var value) ? value : side == "blue" ? _legacyBlueHp : _legacyRedHp;
+         }
+         IEnumerable<TargetHealthRuntime> AllHealth() => new[] { _legacyBlueHp, _legacyRedHp }.Concat(_blueArmorHp.Values).Concat(_redArmorHp.Values);
+-        static bool ValidCheckpoint(WarsCheckpoint s) => s != null && s.version == 1 && Guid.TryParse(s.match_id, out var _)
++        bool ValidCheckpoint(WarsCheckpoint s) => s != null && s.version == 1 && Guid.TryParse(s.match_id, out var _)
+             && RoundCoordinator.ValidIdentity(s.round_revision, s.round_id) && !string.IsNullOrEmpty(s.blue_robot_id)
+             && !string.IsNullOrEmpty(s.red_robot_id) && ValidAlgorithm(s.algorithm) && s.revision >= 0
+             && (!s.terminal || s.started) && s.blue_bodies != null && s.red_bodies != null
+@@ -514,7 +516,7 @@
+                 algorithm = Algorithm, phase = _phase, started = Started, paused = Paused, manual_paused = ManualPaused, terminal = Terminal, winner_side = _state?.winner_side ?? "",
+                 end_reason = _state?.end_reason ?? "", error = _error, manual_stop_allowed = false,
+                 active_seconds = (_state?.active_microseconds ?? 0) / (double)MicrosecondsPerSecond,
+-                active_limit_seconds = ActiveLimitSeconds, judging_required = Terminal && _state.end_reason == "time_limit",
++                active_limit_seconds = CurrentActiveLimitSeconds, judging_required = Terminal && _state.end_reason == "time_limit",
+                 external_agent = ExternalAgentRed,
+                 participants = new WarsParticipants { blue = Participant("blue", Blue, _blueHp), red = Participant("red", Red, _redHp) } };
+         }

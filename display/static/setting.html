@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10181e" />
+    <title>选择机器人 · SETTING — DG ROBOT WAR</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/assembly.css" />
+    <script src="/static/locales/ui.en.js" defer></script>
+    <script src="/static/locales/game.en.js" defer></script>
+    <script src="/static/locales/workshop.en.js" defer></script>
+    <script src="/static/i18n.js" defer></script>
+    <script src="/static/factory_reset.js" defer></script>
+    <script src="/static/global_refresh.js" defer></script>
+    <script src="/static/activity.js" defer></script>
+    <script src="/static/app.js" defer></script>
+    <script type="module" src="/static/assembly_viewer.js"></script>
+    <script src="/static/assembly_layout.js" defer></script>
+    <script src="/static/assembly.js" defer></script>
+  </head>
+  <body data-page="setting">
+    <div class="site-shell">
+      <header class="site-header">
+        <a
+          class="brand"
+          href="/setting?robot=chaos2"
+          data-robot-link="setting"
+          aria-label="DG ROBOT WAR 首页"
+        >
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M4 7h17l15 13-15 13H4V7Zm7 7v12h7l7-6-7-6h-7Z"
+              fill="currentColor"
+            />
+            <path d="m26 7 10 9V7H26Z" fill="currentColor" opacity=".5" />
+          </svg>
+          <span>DG ROBOT WAR<small>MECHANICAL PLAYGROUND</small></span>
+        </a>
+        <nav class="page-nav" aria-label="主导航">
+          <a
+            class="nav-link is-current"
+            href="/setting?robot=chaos2"
+            data-robot-link="setting"
+            aria-current="page"
+            ><span>01</span> SETTING</a
+          >
+          <a class="nav-link" aria-disabled="true" data-robot-link="play"
+            ><span>02</span> PLAY<svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 8h10m-4-4 4 4-4 4" /></svg
+          ></a>
+          <a class="nav-link" aria-disabled="true" data-robot-link="wars"
+            ><span>03</span> WARS</a
+          >
+        </nav>
+        <div class="header-tools">
+        <div class="connection-pill">
+          <i class="status-dot" aria-hidden="true"></i
+          ><span id="health" data-state="connecting" role="status"
+            >正在加载模型库</span
+          >
+        </div>
+          <label class="language-control">
+            <span class="sr-only">界面语言</span>
+            <select id="ui-language" aria-label="界面语言">
+              <option value="en">English</option>
+              <option value="zh">中文</option>
+            </select>
+          </label>
+          <span id="ui-language-status" class="sr-only" role="status"></span>
+        </div>
+      </header>
+
+      <main class="setting-main roster-main">
+        <section
+          class="setting-intro roster-intro"
+          aria-labelledby="setting-title"
+        >
+          <p class="eyebrow">
+            <span class="section-number">01 /</span> SELECT YOUR ROBOT
+          </p>
+          <h1 id="setting-title">选择你的<br /><em>战斗机器人。</em></h1>
+          <button class="assembly-open-button" id="assembly-open" type="button">
+            <span class="assembly-plus" aria-hidden="true">＋</span
+            ><span>组装机器人<small>使用现有零件，创造你的设计</small></span
+            ><span aria-hidden="true">↗</span>
+          </button>
+          <button id="factory-reset-open" class="factory-reset-open" type="button" disabled>
+            一键复原 <small>清空自定义内容与对局，恢复初始状态</small>
+          </button>
+          <div class="roster-list-heading">
+            <span>ROBOT ROSTER</span><span id="robot-count">正在读取名单</span>
+          </div>
+          <fieldset class="robot-selector" disabled>
+            <legend class="sr-only">选择要驾驶的机器人</legend>
+            <div
+              class="robot-list"
+              id="robot-list"
+              role="radiogroup"
+              aria-label="机器人选择列表"
+            >
+              <label class="robot-card" data-robot-select="chaos2">
+                <input type="radio" name="robot" value="chaos2" checked />
+                <img
+                  src="/static/robots/chaos2.png"
+                  alt="CHAOS 2 模型缩略图"
+                  loading="lazy"
+                />
+                <span class="robot-card-copy"
+                  ><strong>CHAOS 2</strong><small>掀板战斗机器人</small></span
+                >
+                <span class="robot-card-index" aria-hidden="true">—</span>
+                <svg
+                  class="robot-card-check"
+                  viewBox="0 0 18 18"
+                  aria-hidden="true"
+                >
+                  <path d="m4 9 3 3 7-7" />
+                </svg>
+              </label>
+              <label class="robot-card" data-robot-select="behemoth">
+                <input type="radio" name="robot" value="behemoth" />
+                <img
+                  src="/static/robots/behemoth.png"
+                  alt="Behemoth 模型缩略图"
+                  loading="lazy"
+                />
+                <span class="robot-card-copy"
+                  ><strong>Behemoth</strong><small>举升铲斗机器人</small></span
+                >
+                <span class="robot-card-index" aria-hidden="true">—</span>
+                <svg
+                  class="robot-card-check"
+                  viewBox="0 0 18 18"
+                  aria-hidden="true"
+                >
+                  <path d="m4 9 3 3 7-7" />
+                </svg>
+              </label>
+              <label class="robot-card" data-robot-select="huge">
+                <input type="radio" name="robot" value="huge" />
+                <img
+                  src="/static/robots/huge.png"
+                  alt="HUGE 模型缩略图"
+                  loading="lazy"
+                />
+                <span class="robot-card-copy"
+                  ><strong>HUGE</strong><small>巨轮立转机器人</small></span
+                >
+                <span class="robot-card-index" aria-hidden="true">—</span>
+                <svg
+                  class="robot-card-check"
+                  viewBox="0 0 18 18"
+                  aria-hidden="true"
+                >
+                  <path d="m4 9 3 3 7-7" />
+                </svg>
+              </label>
+              <label class="robot-card" data-robot-select="hypno_disc">
+                <input type="radio" name="robot" value="hypno_disc" />
+                <img
+                  src="/static/robots/hypno_disc.png"
+                  alt="Hypno-Disc 模型缩略图"
+                  loading="lazy"
+                />
+                <span class="robot-card-copy"
+                  ><strong>Hypno-Disc</strong
+                  ><small>水平飞盘机器人</small></span
+                >
+                <span class="robot-card-index" aria-hidden="true">—</span>
+                <svg
+                  class="robot-card-check"
+                  viewBox="0 0 18 18"
+                  aria-hidden="true"
+                >
+                  <path d="m4 9 3 3 7-7" />
+                </svg>
+              </label>
+              <label class="robot-card" data-robot-select="minotaur">
+                <input type="radio" name="robot" value="minotaur" />
+                <img
+                  src="/static/robots/minotaur.png"
+                  alt="Minotaur 模型缩略图"
+                  loading="lazy"
+                />
+                <span class="robot-card-copy"
+                  ><strong>Minotaur</strong><small>滚筒机器人</small></span
+                >
+                <span class="robot-card-index" aria-hidden="true">—</span>
+                <svg
+                  class="robot-card-check"
+                  viewBox="0 0 18 18"
+                  aria-hidden="true"
+                >
+                  <path d="m4 9 3 3 7-7" />
+                </svg>
+              </label>
+              <label class="robot-card" data-robot-select="pussycat">
+                <input type="radio" name="robot" value="pussycat" />
+                <img
+                  src="/static/robots/pussycat.png"
+                  alt="Pussycat 模型缩略图"
+                  loading="lazy"
+                />
+                <span class="robot-card-copy"
+                  ><strong>Pussycat</strong><small>竖直圆盘机器人</small></span
+                >
+                <span class="robot-card-index" aria-hidden="true">—</span>
+                <svg
+                  class="robot-card-check"
+                  viewBox="0 0 18 18"
+                  aria-hidden="true"
+                >
+                  <path d="m4 9 3 3 7-7" />
+                </svg>
+              </label>
+              <label class="robot-card" data-robot-select="razer">
+                <input type="radio" name="robot" value="razer" />
+                <img
+                  src="/static/robots/razer.png"
+                  alt="Razer 模型缩略图"
+                  loading="lazy"
+                />
+                <span class="robot-card-copy"
+                  ><strong>Razer</strong><small>穿刺夹钳机器人</small></span
+                >
+                <span class="robot-card-index" aria-hidden="true">—</span>
+                <svg
+                  class="robot-card-check"
+                  viewBox="0 0 18 18"
+                  aria-hidden="true"
+                >
+                  <path d="m4 9 3 3 7-7" />
+                </svg>
+              </label>
+              <label class="robot-card" data-robot-select="sawblaze">
+                <input type="radio" name="robot" value="sawblaze" />
+                <img
+                  src="/static/robots/sawblaze.png"
+                  alt="SawBlaze 模型缩略图"
+                  loading="lazy"
+                />
+                <span class="robot-card-copy"
+                  ><strong>SawBlaze</strong><small>锤锯机器人</small></span
+                >
+                <span class="robot-card-index" aria-hidden="true">—</span>
+                <svg
+                  class="robot-card-check"
+                  viewBox="0 0 18 18"
+                  aria-hidden="true"
+                >
+                  <path d="m4 9 3 3 7-7" />
+                </svg>
+              </label>
+              <label class="robot-card" data-robot-select="tombstone">
+                <input type="radio" name="robot" value="tombstone" />
+                <img
+                  src="/static/robots/tombstone.png"
+                  alt="Tombstone 模型缩略图"
+                  loading="lazy"
+                />
+                <span class="robot-card-copy"
+                  ><strong>Tombstone</strong
+                  ><small>水平旋转杆机器人</small></span
+                >
+                <span class="robot-card-index" aria-hidden="true">—</span>
+                <svg
+                  class="robot-card-check"
+                  viewBox="0 0 18 18"
+                  aria-hidden="true"
+                >
+                  <path d="m4 9 3 3 7-7" />
+                </svg>
+              </label>
+            </div>
+          </fieldset>
+          <a
+            class="primary-action roster-enter"
+            id="enter-play"
+            aria-disabled="true"
+            data-robot-link="play"
+            ><span>驾驶 <b data-robot-name>CHAOS 2</b></span
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h15m-6-6 6 6-6 6" /></svg
+          ></a>
+          <p class="selection-status" id="selection-status" role="status">
+            已选择 CHAOS 2，进入 PLAY 后加载实时场地。
+          </p>
+          <p class="selection-reset-note">
+            换一台机器人进入 PLAY，双方自动归位并恢复满电和满 HP。
+            蓝方由你操作，红方为测试目标；刷新或再次进入同一台机器人保留当前电量与
+            HP。
+          </p>
+        </section>
+
+        <section
+          class="setting-preview roster-preview"
+          aria-labelledby="preview-title"
+        >
+          <div class="view-heading">
+            <h2 id="preview-title">
+              <span class="crosshair" aria-hidden="true">+</span> ROBOT PREVIEW
+            </h2>
+            <span class="view-tag">模型预览</span>
+          </div>
+          <figure class="model-preview" id="robot-preview">
+            <img
+              id="robot-preview-image"
+              src="/static/robots/chaos2.png"
+              alt="CHAOS 2 模型预览"
+            />
+            <figcaption class="model-preview-overlay">
+              <span class="model-preview-badge">模型预览</span
+              ><span data-robot-competition>Robot Wars</span>
+            </figcaption>
+            <span class="frame-corner corner-tl" aria-hidden="true"></span
+            ><span class="frame-corner corner-tr" aria-hidden="true"></span
+            ><span class="frame-corner corner-bl" aria-hidden="true"></span
+            ><span class="frame-corner corner-br" aria-hidden="true"></span>
+          </figure>
+          <div class="selected-robot-heading">
+            <div>
+              <p class="eyebrow">SELECTED ROBOT</p>
+              <h2 data-robot-name>CHAOS 2</h2>
+            </div>
+            <span class="selected-robot-role" data-robot-role
+              >掀板战斗机器人</span
+            >
+          </div>
+          <p class="selected-robot-description" data-robot-description>
+            黑色弧盖、银色侧板与宽阔前掀板，经典低矮轮廓。
+          </p>
+          <div class="selected-robot-facts">
+            <p>
+              <span>武器配置</span
+              ><strong data-weapon-summary>Q 掀板 · 单次开合</strong>
+            </p>
+            <p><span>驾驶模式</span><strong>视觉演示</strong></p>
+          </div>
+          <p class="model-preview-note">
+            此处为模型预览，进入 PLAY 后显示所选机器人的 Unity 实时画面。
+          </p>
+        </section>
+        <p class="roster-disclosure">
+          非官方外观重建 · 不代表精确工程结构、真实车辆动力学或真实性能。
+        </p>
+        <section
+          class="assembly-library"
+          aria-labelledby="assembly-library-title"
+        >
+          <div class="assembly-library-heading">
+            <div>
+              <p class="eyebrow">YOUR WORKSHOP</p>
+              <h2 id="assembly-library-title">我的装配设计</h2>
+            </div>
+            <button id="assembly-library-refresh" type="button">
+              刷新设计库
+            </button>
+          </div>
+          <p id="assembly-library-status" role="status">正在读取设计库</p>
+          <div id="assembly-library-list" class="assembly-library-list"></div>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <span>DG ROBOT WAR <i>© 2026</i></span
+        ><span class="footer-line" aria-hidden="true"></span
+        ><span>选定伙伴，下一回合由你掌控。</span
+        ><span class="footer-coordinate">CHOOSE YOUR ROBOT ↗</span>
+      </footer>
+    </div>
+    <dialog id="factory-reset-dialog" class="robot-delete-dialog factory-reset-dialog"
+      aria-labelledby="factory-reset-title" aria-describedby="factory-reset-description factory-reset-status">
+      <p class="eyebrow">RESTORE INITIAL STATE</p>
+      <h2 id="factory-reset-title">清空并恢复初始状态？</h2>
+      <p id="factory-reset-description">这会结束当前对局并重启仿真，清空所有自定义机器人、装配设计和未应用草稿，恢复 10 台内置机器人与初始调参、场景、HP 和电量。</p>
+      <p>操作与轨迹日志、源码和资源库会保留。只有明确确认才会执行，普通刷新不会复原或补电。</p>
+      <p id="factory-reset-counts"></p>
+      <p id="factory-reset-status" role="status">正在读取复原范围…</p>
+      <button id="factory-reset-check" type="button" hidden>重新读取状态</button>
+      <div class="robot-delete-actions">
+        <button id="factory-reset-cancel" type="button">取消</button>
+        <button id="factory-reset-confirm" type="button" disabled>确认清空并复原</button>
+      </div>
+    </dialog>
+    <dialog
+      id="robot-delete-dialog"
+      class="robot-delete-dialog"
+      aria-labelledby="robot-delete-title"
+      aria-describedby="robot-delete-description robot-delete-status"
+    >
+      <p class="eyebrow">CUSTOM ROBOT</p>
+      <h2 id="robot-delete-title">删除自定义机器人？</h2>
+      <strong id="robot-delete-name"></strong>
+      <p id="robot-delete-description">
+        这会将该版本从机器人选择列表移除。装配设计和零件配置会保留，之后可在“我的装配设计”中恢复到列表。
+      </p>
+      <p id="robot-delete-status" role="status"></p>
+      <div class="robot-delete-actions">
+        <button id="robot-delete-cancel" type="button">取消</button>
+        <button id="robot-delete-confirm" type="button" disabled>确认删除</button>
+      </div>
+    </dialog>
+    <dialog
+      class="assembly-dialog"
+      id="assembly-dialog"
+      aria-labelledby="assembly-title"
+    >
+      <header class="assembly-header">
+        <div>
+          <p class="eyebrow">DG / ROBOT WORKSHOP</p>
+          <h2 id="assembly-title">从零件，到你的机器人。</h2>
+        </div>
+        <div class="assembly-header-actions">
+          <span id="assembly-draft-state" role="status">本地草稿</span
+          ><button
+            id="assembly-close"
+            class="assembly-icon-button"
+            type="button"
+            aria-label="保存草稿并关闭组装窗口"
+          >
+            ×
+          </button>
+        </div>
+      </header>
+      <div class="assembly-workspace">
+        <nav class="assembly-step-nav" aria-label="装配步骤">
+          <ol id="assembly-steps"></ol>
+          <p>每一步都可返回修改。<br />关闭窗口会保留草稿。</p>
+          <button id="assembly-new" type="button">＋ 新建设计</button>
+        </nav>
+        <section class="assembly-stage" aria-label="实际零件三维装配预览">
+          <div class="assembly-stage-heading">
+            <span>ASSEMBLY VIEW <i>真实零件模型</i></span
+            ><span id="assembly-layout-state" class="assembly-layout-state"
+              >待拼装</span
+            ><button id="assembly-reset-view" type="button">重置视角 ↗</button>
+          </div>
+          <div
+            id="assembly-preview"
+            class="assembly-preview"
+            tabindex="0"
+            aria-label="机器人三维预览，可拖动旋转与滚轮缩放"
+          ></div>
+          <p
+            id="assembly-preview-status"
+            class="assembly-preview-status"
+            role="status"
+          >
+            等待载入实际零件模型
+          </p>
+          <div class="assembly-live-metrics">
+            <div>
+              <span>装配总重 · 仿真估算</span
+              ><strong id="assembly-total-mass">— kg</strong
+              ><small id="assembly-internal-mass">含机内未建模部件预算</small>
+            </div>
+            <div>
+              <span>电池能量</span
+              ><strong id="assembly-total-energy">— Wh</strong>
+            </div>
+            <div>
+              <span>外形尺寸 X / Y / Z</span
+              ><strong id="assembly-size">— m</strong>
+            </div>
+            <div>
+              <span>装甲重量 · 含在总重内</span><strong id="assembly-armor-mass">— kg</strong>
+            </div>
+            <div>
+              <span>最大 HP · 仿真估算</span><strong id="assembly-max-hp">— HP</strong>
+              <small id="assembly-hp-breakdown">选择装甲后比较材质与尺寸</small>
+            </div>
+            <div class="assembly-center-of-mass">
+              <span>布局重心估算 X / Y / Z</span
+              ><strong id="assembly-center-of-mass">— m</strong>
+              <small>电池与机内预算按底盘中心估算，仅作布局参考</small>
+            </div>
+          </div>
+          <div class="assembly-build-heading">
+            <h3 id="assembly-build-title">已选零件</h3>
+            <span id="assembly-part-count">0 件</span>
+          </div>
+          <div id="assembly-build-list" class="assembly-build-list"></div>
+          <div id="assembly-part-manual"></div>
+        </section>
+        <section class="assembly-config" aria-labelledby="assembly-step-title">
+          <div class="assembly-config-heading">
+            <p class="eyebrow" id="assembly-step-index">01 / 06</p>
+            <h3 id="assembly-step-title">选择底盘</h3>
+            <p id="assembly-step-description">
+              从现有底盘开始，确定机器人基础。
+            </p>
+          </div>
+          <div id="assembly-filter-row" class="assembly-filter-row">
+            <label class="sr-only" for="assembly-search">搜索编号</label
+            ><input
+              id="assembly-search"
+              type="search"
+              placeholder="搜索编号，如 C-001"
+              autocomplete="off"
+            />
+            <a class="assembly-manual-link" href="/parts-manual" data-localized-link target="_blank" rel="noopener">全部说明书 ↗</a>
+          </div>
+          <div id="assembly-options" class="assembly-options"></div>
+          <div id="assembly-fields" class="assembly-fields"></div>
+          <div
+            id="assembly-notices"
+            class="assembly-notices"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </section>
+      </div>
+      <footer class="assembly-footer">
+        <p id="assembly-status" role="status" aria-live="polite">
+          草稿与当前对战独立保存。
+        </p>
+        <div>
+          <button
+            id="assembly-clear"
+            class="assembly-secondary"
+            type="button"
+            title="清空当前全部零件，保留名称、电池配置和已保存设计"
+          >
+            一键清空
+          </button>
+          <button id="assembly-back" class="assembly-secondary" type="button">
+            上一步</button
+          ><button id="assembly-next" class="assembly-primary" type="button">
+            下一步 <span aria-hidden="true">→</span></button
+          ><button id="assembly-confirm" class="assembly-primary" type="button">
+            重新自动对齐</button
+          ><button
+            id="assembly-save"
+            class="assembly-primary"
+            type="button"
+            hidden
+          >
+            保存设计 <span aria-hidden="true">↗</span>
+          </button>
+          <button
+            id="assembly-publish"
+            class="assembly-secondary"
+            type="button"
+            hidden
+          >
+            加入机器人列表
+          </button>
+          <button
+            id="assembly-drive"
+            class="assembly-primary"
+            type="button"
+            hidden
+          >
+            发布并驾驶
+          </button>
+        </div>
+      </footer>
+    </dialog>
+  </body>
+</html>

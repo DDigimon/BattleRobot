@@ -1,0 +1,36 @@
+--- a/Assets/Scripts/RosterPlayerBridge.cs
++++ b/Assets/Scripts/RosterPlayerBridge.cs
+@@ -46,6 +46,7 @@
+         byte[] _rawPixels;
+         Task<EncodedFrame> _encoding;
+         FrameStatus _capturedStatus, _lastStatus;
++        LlmDuelRedCamera _redDuelCamera;
+ 
+ 
+         void Start()
+@@ -87,6 +88,8 @@
+             PhysicsScene.Health.PollRound();
+             _custom.CompleteStartup();
+             CaptureCamera.enabled = false;
++            if (Array.IndexOf(args, "--llm-duel") >= 0)
++                _redDuelCamera = new LlmDuelRedCamera(_directory, Arena, CaptureCamera, _pid);
+             Application.runInBackground = true; QualitySettings.vSyncCount = 0;
+             Application.targetFrameRate = 60; _fpsStart = Time.realtimeSinceStartupAsDouble;
+             SaveStatus(NewStatus("starting", "Roster actual Unity camera starting"));
+@@ -218,6 +221,8 @@
+                 if (error.Message.StartsWith("Non-finite rigidbody")) { PhysicsScene.Close(); _active.Physics.enabled = false; }
+                 if (_lastError != error.Message) Debug.LogException(error);
+                 _lastError = error.Message; SaveStatus(NewStatus("error", error.Message));
++            } finally {
++                _redDuelCamera?.Tick(Wars, _width, _height, _fps, _quality);
+             }
+         }
+ 
+@@ -453,6 +458,7 @@
+         }
+         void OnDisable() { if (_active != null) _active.SubmitDrive(Vector2.zero); }
+         void OnDestroy() {
++            _redDuelCamera?.Dispose();
+             if (_target) { _target.Release(); Destroy(_target); }
+             if (_pixels) Destroy(_pixels);
+         }

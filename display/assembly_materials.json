@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "model": "armor_materials_v1",
+  "catalogue_revision": "0b48ad5ab630275dffacc0a7a6ea5a50e72dd561451e78fe9f616e5989471f9e",
+  "default_material_id": "aluminum_6061",
+  "reference_density_kg_m3": 2700,
+  "core_hp": 600,
+  "hp_per_reference_armor_kg": 20,
+  "max_hp_limit": 25000,
+  "materials": [
+    {
+      "id": "aluminum_6061",
+      "label": "铝合金 6061",
+      "density_kg_m3": 2700,
+      "protection_factor": 1.0
+    },
+    {
+      "id": "steel",
+      "label": "钢材",
+      "density_kg_m3": 7850,
+      "protection_factor": 1.8
+    },
+    {
+      "id": "titanium_6_4",
+      "label": "钛合金 Ti-6Al-4V",
+      "density_kg_m3": 4420,
+      "protection_factor": 1.5
+    }
+  ],
+  "armor_parts": [
+    {
+      "part_id": "P-0008",
+      "reference_mass_kg": 5.12
+    },
+    {
+      "part_id": "P-0011",
+      "reference_mass_kg": 5.69
+    },
+    {
+      "part_id": "P-0012",
+      "reference_mass_kg": 5.69
+    },
+    {
+      "part_id": "P-0013",
+      "reference_mass_kg": 7.69
+    },
+    {
+      "part_id": "P-0017",
+      "reference_mass_kg": 4.45
+    },
+    {
+      "part_id": "P-0026",
+      "reference_mass_kg": 7.54
+    },
+    {
+      "part_id": "P-0027",
+      "reference_mass_kg": 7.54
+    },
+    {
+      "part_id": "P-0031",
+      "reference_mass_kg": 13.61
+    },
+    {
+      "part_id": "P-0035",
+      "reference_mass_kg": 4.36
+    },
+    {
+      "part_id": "P-0036",
+      "reference_mass_kg": 4.36
+    },
+    {
+      "part_id": "P-0037",
+      "reference_mass_kg": 6.31
+    },
+    {
+      "part_id": "P-0042",
+      "reference_mass_kg": 2.4
+    },
+    {
+      "part_id": "P-0046",
+      "reference_mass_kg": 9.8
+    },
+    {
+      "part_id": "P-0048",
+      "reference_mass_kg": 7.0
+    },
+    {
+      "part_id": "P-0049",
+      "reference_mass_kg": 7.0
+    },
+    {
+      "part_id": "P-0050",
+      "reference_mass_kg": 10.19
+    },
+    {
+      "part_id": "P-0051",
+      "reference_mass_kg": 10.19
+    },
+    {
+      "part_id": "P-0067",
+      "reference_mass_kg": 7.36
+    },
+    {
+      "part_id": "P-0068",
+      "reference_mass_kg": 6.4
+    },
+    {
+      "part_id": "P-0069",
+      "reference_mass_kg": 6.4
+    },
+    {
+      "part_id": "P-0106",
+      "reference_mass_kg": 15.88
+    },
+    {
+      "part_id": "P-0108",
+      "reference_mass_kg": 11.34
+    },
+    {
+      "part_id": "P-0116",
+      "reference_mass_kg": 11.34
+    },
+    {
+      "part_id": "P-0146",
+      "reference_mass_kg": 15.88
+    }
+  ],
+  "scope": "Simulation balance policy. Inferred reference armor volume = original estimated component mass / 2700kg/m3; does not claim that appearance assets identify original engineering materials. Material mass follows density and uniform size cubed. Core HP and protection factors are game balance values, not measured real-world durability. Only allowlisted armor contributes HP; batteries, wheels, weapons, mounts and counterweights do not. Legacy recipes v1-v3 keep their original mass and 1000 maximum HP.",
+  "sources": [],
+  "internal_mass_budgets": [
+    {
+      "family_id": "C-001",
+      "mass_kg": 9.39
+    },
+    {
+      "family_id": "C-002",
+      "mass_kg": 4.31
+    },
+    {
+      "family_id": "C-003",
+      "mass_kg": 14.39
+    },
+    {
+      "family_id": "C-004",
+      "mass_kg": 5.88
+    },
+    {
+      "family_id": "C-005",
+      "mass_kg": 15.55
+    },
+    {
+      "family_id": "C-006",
+      "mass_kg": 4.66
+    },
+    {
+      "family_id": "C-007",
+      "mass_kg": 4.56
+    },
+    {
+      "family_id": "C-008",
+      "mass_kg": 12.15
+    },
+    {
+      "family_id": "C-009",
+      "mass_kg": 9.84
+    },
+    {
+      "family_id": "C-010",
+      "mass_kg": 14.41
+    }
+  ]
+}

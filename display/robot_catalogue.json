@@ -1,0 +1,481 @@
+{
+  "default_robot": "chaos2",
+  "robots": [
+    {
+      "id": "chaos2",
+      "name": "CHAOS 2",
+      "role": "掀板战斗机器人",
+      "description": "黑色弧盖、银色侧板与宽阔前掀板，经典低矮轮廓。",
+      "competition": "Robot Wars",
+      "thumbnail": "/static/robots/chaos2.png",
+      "motor_profile": {
+        "maximum_linear_speed_m_s": 1.2,
+        "maximum_turn_speed_deg_s": 90
+      },
+      "weapon_slots": [
+        {
+          "slot": 0,
+          "key": "Q",
+          "label": "掀板",
+          "mode": "cycle",
+          "duration_s": 3.9583333333333335,
+          "installed": true
+        },
+        {
+          "slot": 1,
+          "key": "W",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 2,
+          "key": "E",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 3,
+          "key": "R",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        }
+      ],
+      "visual_demo": true
+    },
+    {
+      "id": "behemoth",
+      "name": "Behemoth",
+      "role": "举升铲斗机器人",
+      "description": "方正工业车体搭配黑黄前铲，以举升动作展开攻势。",
+      "competition": "Robot Wars",
+      "thumbnail": "/static/robots/behemoth.png",
+      "motor_profile": {
+        "maximum_linear_speed_m_s": 1.2,
+        "maximum_turn_speed_deg_s": 90
+      },
+      "weapon_slots": [
+        {
+          "slot": 0,
+          "key": "Q",
+          "label": "升降铲斗",
+          "mode": "cycle",
+          "duration_s": 1.35,
+          "installed": true
+        },
+        {
+          "slot": 1,
+          "key": "W",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 2,
+          "key": "E",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 3,
+          "key": "R",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        }
+      ],
+      "visual_demo": true
+    },
+    {
+      "id": "huge",
+      "name": "HUGE",
+      "role": "巨轮立转机器人",
+      "description": "两只象牙白巨轮托起高位车体，中置竖直旋转杆。",
+      "competition": "BattleBots",
+      "thumbnail": "/static/robots/huge.png",
+      "motor_profile": {
+        "maximum_linear_speed_m_s": 1.2,
+        "maximum_turn_speed_deg_s": 90
+      },
+      "weapon_slots": [
+        {
+          "slot": 0,
+          "key": "Q",
+          "label": "竖直旋转杆",
+          "mode": "toggle",
+          "duration_s": null,
+          "installed": true,
+          "default_rpm": 360
+        },
+        {
+          "slot": 1,
+          "key": "W",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 2,
+          "key": "E",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 3,
+          "key": "R",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        }
+      ],
+      "visual_demo": true
+    },
+    {
+      "id": "hypno_disc",
+      "name": "Hypno-Disc",
+      "role": "水平飞盘机器人",
+      "description": "低矮银色车身上，一枚红黑相间的宽大飞盘格外醒目。",
+      "competition": "Robot Wars",
+      "thumbnail": "/static/robots/hypno_disc.png",
+      "motor_profile": {
+        "maximum_linear_speed_m_s": 1.2,
+        "maximum_turn_speed_deg_s": 90
+      },
+      "weapon_slots": [
+        {
+          "slot": 0,
+          "key": "Q",
+          "label": "水平飞盘",
+          "mode": "toggle",
+          "duration_s": null,
+          "installed": true,
+          "default_rpm": 450
+        },
+        {
+          "slot": 1,
+          "key": "W",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 2,
+          "key": "E",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 3,
+          "key": "R",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        }
+      ],
+      "visual_demo": true
+    },
+    {
+      "id": "minotaur",
+      "name": "Minotaur",
+      "role": "滚筒机器人",
+      "description": "紧凑炭黑楔形车体，包围青铜色横向前置滚筒。",
+      "competition": "BattleBots",
+      "thumbnail": "/static/robots/minotaur.png",
+      "motor_profile": {
+        "maximum_linear_speed_m_s": 1.2,
+        "maximum_turn_speed_deg_s": 90
+      },
+      "weapon_slots": [
+        {
+          "slot": 0,
+          "key": "Q",
+          "label": "前置滚筒",
+          "mode": "toggle",
+          "duration_s": null,
+          "installed": true,
+          "default_rpm": 600
+        },
+        {
+          "slot": 1,
+          "key": "W",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 2,
+          "key": "E",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 3,
+          "key": "R",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        }
+      ],
+      "visual_demo": true
+    },
+    {
+      "id": "pussycat",
+      "name": "Pussycat",
+      "role": "竖直圆盘机器人",
+      "description": "钴蓝金字塔车体、外置四轮与独立冠形圆盘。",
+      "competition": "Robot Wars",
+      "thumbnail": "/static/robots/pussycat.png",
+      "motor_profile": {
+        "maximum_linear_speed_m_s": 1.2,
+        "maximum_turn_speed_deg_s": 90
+      },
+      "weapon_slots": [
+        {
+          "slot": 0,
+          "key": "Q",
+          "label": "冠形圆盘",
+          "mode": "toggle",
+          "duration_s": null,
+          "installed": true,
+          "default_rpm": 450
+        },
+        {
+          "slot": 1,
+          "key": "W",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 2,
+          "key": "E",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 3,
+          "key": "R",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        }
+      ],
+      "visual_demo": true
+    },
+    {
+      "id": "razer",
+      "name": "Razer",
+      "role": "穿刺夹钳机器人",
+      "description": "银色钩喙式咬合臂，覆盖骨架感鲜明的肋状车身。",
+      "competition": "Robot Wars",
+      "thumbnail": "/static/robots/razer.png",
+      "motor_profile": {
+        "maximum_linear_speed_m_s": 1.2,
+        "maximum_turn_speed_deg_s": 90
+      },
+      "weapon_slots": [
+        {
+          "slot": 0,
+          "key": "Q",
+          "label": "咬合臂",
+          "mode": "cycle",
+          "duration_s": 1.35,
+          "installed": true
+        },
+        {
+          "slot": 1,
+          "key": "W",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 2,
+          "key": "E",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 3,
+          "key": "R",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        }
+      ],
+      "visual_demo": true
+    },
+    {
+      "id": "sawblaze",
+      "name": "SawBlaze",
+      "role": "锤锯机器人",
+      "description": "深色楔形车身与鲜绿前叉，上置摆臂搭载旋转锤锯。",
+      "competition": "BattleBots",
+      "thumbnail": "/static/robots/sawblaze.png",
+      "motor_profile": {
+        "maximum_linear_speed_m_s": 1.2,
+        "maximum_turn_speed_deg_s": 90
+      },
+      "weapon_slots": [
+        {
+          "slot": 0,
+          "key": "Q",
+          "label": "上置摆臂",
+          "mode": "cycle",
+          "duration_s": 1.35,
+          "installed": true
+        },
+        {
+          "slot": 1,
+          "key": "W",
+          "label": "锤锯头",
+          "mode": "toggle",
+          "duration_s": null,
+          "installed": true,
+          "default_rpm": 600
+        },
+        {
+          "slot": 2,
+          "key": "E",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 3,
+          "key": "R",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        }
+      ],
+      "visual_demo": true
+    },
+    {
+      "id": "shatter",
+      "name": "Shatter!",
+      "role": "全向轮战锤机器人",
+      "description": "蓝紫镜面拼接装甲、四只斜辊轮与高位银色战锤。",
+      "competition": "BattleBots",
+      "thumbnail": "/static/robots/shatter.png",
+      "motor_profile": {
+        "maximum_linear_speed_m_s": 1.2,
+        "maximum_turn_speed_deg_s": 90
+      },
+      "weapon_slots": [
+        {
+          "slot": 0,
+          "key": "Q",
+          "label": "高位战锤",
+          "mode": "cycle",
+          "duration_s": 1.35,
+          "installed": true
+        },
+        {
+          "slot": 1,
+          "key": "W",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 2,
+          "key": "E",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 3,
+          "key": "R",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        }
+      ],
+      "visual_demo": true
+    },
+    {
+      "id": "tombstone",
+      "name": "Tombstone",
+      "role": "水平旋转杆机器人",
+      "description": "开放式两轮车体，前端伸出宽长的水平旋转杆。",
+      "competition": "BattleBots",
+      "thumbnail": "/static/robots/tombstone.png",
+      "motor_profile": {
+        "maximum_linear_speed_m_s": 1.2,
+        "maximum_turn_speed_deg_s": 90
+      },
+      "weapon_slots": [
+        {
+          "slot": 0,
+          "key": "Q",
+          "label": "水平旋转杆",
+          "mode": "toggle",
+          "duration_s": null,
+          "installed": true,
+          "default_rpm": 360
+        },
+        {
+          "slot": 1,
+          "key": "W",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 2,
+          "key": "E",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        },
+        {
+          "slot": 3,
+          "key": "R",
+          "label": "未装备",
+          "mode": "empty",
+          "duration_s": null,
+          "installed": false
+        }
+      ],
+      "visual_demo": true
+    }
+  ]
+}

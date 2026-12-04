@@ -1,0 +1,6 @@
+{
+  "name": "DGRobotWar.Chaos2.Runtime",
+  "rootNamespace": "DGRobotWar.Chaos2",
+  "references": [],
+  "autoReferenced": true
+}

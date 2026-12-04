@@ -1,0 +1,9 @@
+{
+  "name": "com.dgrobotwar.chaos2-controls",
+  "version": "0.1.0",
+  "displayName": "DG Robot War - Chaos2 Controls",
+  "description": "Arrow-key drive commands and four Q/W/E/R weapon slots, with a Chaos2 flipper playback adapter and optional visual drive demo.",
+  "unity": "2022.3",
+  "keywords": ["robot", "chaos2", "keyboard", "controls"],
+  "license": "MIT"
+}

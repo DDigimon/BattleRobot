@@ -1,0 +1,20 @@
+{
+  "assetId": "huge",
+  "displayName": "HUGE",
+  "maxLinearSpeed": 1,
+  "maxTurnSpeed": 90,
+  "wheelNodes": [
+    "drive_left",
+    "drive_right"
+  ],
+  "actions": [
+    {
+      "key": "Q",
+      "node": "vertical_bar",
+      "kind": "spin",
+      "axis": "Y",
+      "amplitude": -420,
+      "label": "Vertical bar spin"
+    }
+  ]
+}

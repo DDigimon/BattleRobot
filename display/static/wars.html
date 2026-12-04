@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10181e" />
+    <title>WARS — DG ROBOT WAR</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/locales/ui.en.js" defer></script>
+    <script src="/static/locales/game.en.js" defer></script>
+    <script src="/static/locales/workshop.en.js" defer></script>
+    <script src="/static/i18n.js" defer></script>
+    <script src="/static/factory_reset.js" defer></script>
+    <script src="/static/global_refresh.js" defer></script>
+    <script src="/static/activity.js" defer></script>
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body data-page="wars">
+    <div class="site-shell">
+      <header class="site-header">
+        <a
+          class="brand"
+          href="/setting?robot=chaos2"
+          data-robot-link="setting"
+          aria-label="DG ROBOT WAR 首页"
+        >
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M4 7h17l15 13-15 13H4V7Zm7 7v12h7l7-6-7-6h-7Z"
+              fill="currentColor"
+            />
+            <path d="m26 7 10 9V7H26Z" fill="currentColor" opacity=".5" />
+          </svg>
+          <span>DG ROBOT WAR<small>MECHANICAL PLAYGROUND</small></span>
+        </a>
+        <nav class="page-nav" aria-label="主导航">
+          <a
+            class="nav-link"
+            href="/setting?robot=chaos2"
+            data-robot-link="setting"
+            ><span>01</span> SETTING</a
+          >
+          <a class="nav-link" href="/play?robot=chaos2" data-robot-link="play"
+            ><span>02</span> PLAY</a
+          >
+          <a
+            class="nav-link is-current"
+            href="/wars?robot=chaos2"
+            data-robot-link="wars"
+            aria-current="page"
+            ><span>03</span> WARS<svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 8h10m-4-4 4 4-4 4" /></svg
+          ></a>
+        </nav>
+        <div class="header-tools">
+        <div class="connection-pill">
+          <i class="status-dot" aria-hidden="true"></i
+          ><span id="health" data-state="connecting" role="status"
+            >正在连接</span
+          >
+        </div>
+          <label class="language-control">
+            <span class="sr-only">界面语言</span>
+            <select id="ui-language" aria-label="界面语言">
+              <option value="en">English</option>
+              <option value="zh">中文</option>
+            </select>
+          </label>
+          <span id="ui-language-status" class="sr-only" role="status"></span>
+        </div>
+      </header>
+
+      <main class="play-main">
+        <div class="play-intro">
+          <div>
+            <p class="eyebrow">
+              <span class="section-number">03 /</span> WARS /
+              <span data-robot-name>CHAOS 2</span>
+            </p>
+            <h1>就位，<em>开战。</em></h1>
+            <p>
+              <span data-robot-role>掀板战斗机器人</span
+              ><span class="demo-inline">双机对战</span
+              ><span
+                class="play-selection-status"
+                id="selection-status"
+                role="status"
+                >正在确认所选机器人</span
+              >
+            </p>
+          </div>
+          <div class="play-actions">
+            <a
+              class="back-link"
+              href="/play?robot=chaos2"
+              data-robot-link="play"
+              ><svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M16 10H4m5-5-5 5 5 5" /></svg
+              >返回调试</a
+            >
+            <a
+              class="back-link"
+              href="/setting?robot=chaos2"
+              data-robot-link="setting"
+              ><svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M16 10H4m5-5-5 5 5 5" /></svg
+              >切换机器人</a
+            >
+          </div>
+        </div>
+
+        <section class="wars-match" aria-label="对战双方与配置">
+          <div class="wars-setup">
+            <div class="wars-setup-title">
+              <span class="eyebrow">BATTLE CONTROL</span>
+              <p id="wars-status" role="status" aria-live="polite">
+                正在读取本场对战
+              </p>
+            </div>
+            <label
+              >红方机器人<select
+                id="wars-red-robot"
+                disabled
+                aria-label="选择红方机器人"
+              ></select
+            ></label>
+            <label
+              >对手策略<select
+                id="wars-algorithm"
+                disabled
+                aria-label="选择红方策略"
+              >
+                <option value="hybrid">Hybrid · 行为 + 规划</option>
+                <option value="goap">GOAP · 目标规划</option>
+                <option value="hfsm">HFSM · 状态机</option>
+              </select></label
+            >
+            <button
+              id="wars-pause"
+              class="wars-pause"
+              type="button"
+              aria-pressed="false"
+              hidden
+              disabled
+            >
+              暂停对战
+            </button>
+            <button
+              id="wars-new-round"
+              class="wars-new-round"
+              type="button"
+              hidden
+              disabled
+            >
+              开始新一局
+            </button>
+          </div>
+          <div class="wars-scoreboard">
+            <article
+              class="wars-side-card wars-blue"
+              id="wars-blue-card"
+              data-state="unknown"
+              aria-label="蓝方实时状态"
+            >
+              <div class="wars-side-heading">
+                <div>
+                  <span>BLUE / 你控制</span>
+                  <h2 id="wars-blue-name">等待机器人</h2>
+                </div>
+                <p id="wars-blue-state">等待实时状态</p>
+              </div>
+              <div class="wars-resource">
+                <div>
+                  <span>装甲 HP</span
+                  ><strong id="wars-blue-hp">— / — HP</strong>
+                </div>
+                <progress
+                  id="wars-blue-hp-bar"
+                  max="100"
+                  value="0"
+                  aria-label="蓝方剩余 HP"
+                ></progress>
+              </div>
+              <div class="wars-resource wars-energy">
+                <div>
+                  <span>仿真电池</span
+                  ><strong id="wars-blue-energy">— / — Wh</strong
+                  ><small id="wars-blue-power">— W</small>
+                </div>
+                <progress
+                  id="wars-blue-energy-bar"
+                  max="100"
+                  value="0"
+                  aria-label="蓝方剩余电量"
+                ></progress>
+              </div>
+            </article>
+            <div class="wars-versus" aria-hidden="true">VS</div>
+            <article
+              class="wars-side-card wars-red"
+              id="wars-red-card"
+              data-state="unknown"
+              aria-label="红方实时状态"
+            >
+              <div class="wars-side-heading">
+                <div>
+                  <span>RED / ACTIONS AI</span>
+                  <h2 id="wars-red-name">等待机器人</h2>
+                </div>
+                <p id="wars-red-state">等待实时状态</p>
+              </div>
+              <div class="wars-resource">
+                <div>
+                  <span>装甲 HP</span><strong id="wars-red-hp">— / — HP</strong>
+                </div>
+                <progress
+                  id="wars-red-hp-bar"
+                  max="100"
+                  value="0"
+                  aria-label="红方剩余 HP"
+                ></progress>
+              </div>
+              <div class="wars-resource wars-energy">
+                <div>
+                  <span>仿真电池</span
+                  ><strong id="wars-red-energy">— / — Wh</strong
+                  ><small id="wars-red-power">— W</small>
+                </div>
+                <progress
+                  id="wars-red-energy-bar"
+                  max="100"
+                  value="0"
+                  aria-label="红方剩余电量"
+                ></progress>
+              </div>
+            </article>
+          </div>
+          <p class="wars-policy">
+            启动后本局保持开机。可暂停双方并保留 HP 与电量，手动暂停后需点击继续对战；
+            离开窗口造成的暂停在返回后自动继续。只有新一局重新补满。<span id="wars-ai-state"
+              >等待策略状态</span
+            >
+          </p>
+          <div class="wars-inherited" aria-labelledby="wars-inherit-title">
+            <div class="wars-inherit-heading">
+              <h2 id="wars-inherit-title">继承 PLAY 调参</h2>
+              <span id="wars-inherit-state" role="status"
+                >等待蓝方参数确认</span
+              >
+            </div>
+            <dl>
+              <div>
+                <dt>驾驶速度</dt>
+                <dd id="wars-inherit-speed">—</dd>
+              </div>
+              <div>
+                <dt>转向速度</dt>
+                <dd id="wars-inherit-turn">—</dd>
+              </div>
+              <div>
+                <dt>武器转速</dt>
+                <dd id="wars-inherit-rpm">—</dd>
+              </div>
+              <div>
+                <dt>夹持力度</dt>
+                <dd id="wars-inherit-force">—</dd>
+              </div>
+              <div>
+                <dt>动作倍率</dt>
+                <dd id="wars-inherit-cycle">—</dd>
+              </div>
+              <div>
+                <dt>电池配置（仿真）</dt>
+                <dd id="wars-inherit-battery">—</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <div class="play-workspace">
+          <section class="play-stage" aria-labelledby="live-title">
+            <div class="view-heading">
+              <h2 id="live-title">
+                <span class="crosshair" aria-hidden="true">+</span> LIVE VIEW
+              </h2>
+              <span class="view-tag"
+                >已应用调参 <span id="motor-speed">—</span></span
+              >
+            </div>
+            <div class="arena-view-caption" aria-label="场地方与视角">
+              <span class="arena-side arena-side-blue"
+                >蓝方 · <span data-robot-name>CHAOS 2</span></span
+              >
+              <span class="arena-side arena-side-red"
+                >红方 · <span id="wars-red-caption">等待对手</span></span
+              >
+              <span class="arena-camera-note">固定斜俯视 · 全场视野</span>
+            </div>
+
+            <div
+              class="robot-view play-view"
+              id="unity-view"
+              tabindex="0"
+              aria-label="蓝方斜上方的固定全场视角；启动对战后使用方向键和武器键"
+            >
+              <img
+                id="unity-frame"
+                alt="Unity 场地的固定斜俯视画面，可见车身侧面和全场，蓝方为操作机器人，红方为自主作战机器人"
+                hidden
+              />
+              <div class="view-empty">
+                <span class="empty-cross" aria-hidden="true">+</span>
+                <p id="view-message" role="status">正在接入所选机器人画面</p>
+                <span>ROBOT VIEW</span>
+              </div>
+              <span class="frame-corner corner-tl" aria-hidden="true"></span
+              ><span class="frame-corner corner-tr" aria-hidden="true"></span
+              ><span class="frame-corner corner-bl" aria-hidden="true"></span
+              ><span class="frame-corner corner-br" aria-hidden="true"></span>
+              <div class="view-overlay">
+                <span class="live-label"
+                  ><i aria-hidden="true"></i
+                  ><span id="frame-state">等待画面</span></span
+                ><span class="overlay-id" data-robot-name>CHAOS 2</span>
+              </div>
+              <div class="view-bottom-hint">
+                <span class="tiny-cross" aria-hidden="true">+</span
+                >启动对战后驾驶 · 离开窗口双方暂停
+              </div>
+            </div>
+            <dl class="stage-telemetry">
+              <div>
+                <dt>显示帧率</dt>
+                <dd id="frame-fps">—</dd>
+              </div>
+              <div>
+                <dt>采集帧率</dt>
+                <dd id="capture-fps">—</dd>
+              </div>
+              <div>
+                <dt>控制延迟</dt>
+                <dd id="control-rtt">—</dd>
+              </div>
+              <div class="position-metric">
+                <dt>场地位置 <span>X / Z</span></dt>
+                <dd id="robot-position">—</dd>
+              </div>
+              <div>
+                <dt>车体朝向</dt>
+                <dd id="robot-heading">—</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section
+            class="control-panel"
+            id="keyboard-panel"
+            tabindex="-1"
+            aria-labelledby="control-title"
+          >
+            <div class="control-heading">
+              <div>
+                <p class="eyebrow">YOUR CONTROL</p>
+                <h2 id="control-title">
+                  <span data-robot-name>CHAOS 2</span>，准备出发。
+                </h2>
+              </div>
+              <span class="panel-index" aria-hidden="true">↗</span>
+            </div>
+            <button
+              class="enable-button"
+              id="keyboard-toggle"
+              type="button"
+              aria-pressed="false"
+              disabled
+            >
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path
+                  d="m7 4 9 6-9 6V4Z"
+                  fill="currentColor"
+                  stroke="none"
+                /></svg
+              ><span>启动对战</span>
+            </button>
+            <p class="keyboard-status" id="keyboard-status" role="status">
+              正在连接控制服务
+            </p>
+
+            <div class="drive-control">
+              <div class="control-section-heading">
+                <h3>驾驶</h3>
+                <span>按住移动 · 松开停止</span>
+              </div>
+              <div
+                class="direction-pad"
+                role="group"
+                aria-label="驾驶方向，可组合前后与转向"
+              >
+                <button
+                  class="drive-up"
+                  type="button"
+                  data-move="ArrowUp"
+                  aria-label="前进，按住上箭头"
+                  aria-pressed="false"
+                  disabled
+                >
+                  <span aria-hidden="true">↑</span><small>前进</small>
+                </button>
+                <button
+                  class="drive-left"
+                  type="button"
+                  data-move="ArrowLeft"
+                  aria-label="左转，按住左箭头"
+                  aria-pressed="false"
+                  disabled
+                >
+                  <span aria-hidden="true">←</span><small>左转</small>
+                </button>
+                <span class="drive-center" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="M12 3v4m0 10v4M3 12h4m10 0h4" />
+                    <circle cx="12" cy="12" r="3" /></svg
+                ></span>
+                <button
+                  class="drive-right"
+                  type="button"
+                  data-move="ArrowRight"
+                  aria-label="右转，按住右箭头"
+                  aria-pressed="false"
+                  disabled
+                >
+                  <span aria-hidden="true">→</span><small>右转</small>
+                </button>
+                <button
+                  class="drive-down"
+                  type="button"
+                  data-move="ArrowDown"
+                  aria-label="后退，按住下箭头"
+                  aria-pressed="false"
+                  disabled
+                >
+                  <span aria-hidden="true">↓</span><small>后退</small>
+                </button>
+              </div>
+              <dl class="drive-readout" aria-label="Unity 实际驱动输入">
+                <div>
+                  <dt>前后输入</dt>
+                  <dd id="drive-forward">—</dd>
+                </div>
+                <div>
+                  <dt>转向输入</dt>
+                  <dd id="drive-turn">—</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="weapon-control">
+              <div class="control-section-heading">
+                <h3>武器配置 <span>Q / W / E / R</span></h3>
+                <span class="weapon-state" id="weapon-state" role="status"
+                  >—</span
+                >
+              </div>
+              <div
+                class="weapon-slots"
+                id="weapon-slots"
+                role="group"
+                aria-label="所选机器人的四个武器槽"
+              >
+                <button
+                  class="weapon-slot"
+                  type="button"
+                  data-weapon="0"
+                  data-state="ready"
+                  disabled
+                  aria-label="Q，武器槽 1，掀板"
+                >
+                  <kbd>Q</kbd><span data-weapon-label>掀板</span
+                  ><small data-weapon-mode>单次开合</small
+                  ><i aria-hidden="true"></i>
+                </button>
+                <button
+                  class="weapon-slot"
+                  type="button"
+                  data-weapon="1"
+                  data-state="empty"
+                  disabled
+                  aria-label="W，武器槽 2 未装备"
+                >
+                  <kbd>W</kbd><span data-weapon-label>未装备</span
+                  ><small data-weapon-mode>槽 2</small
+                  ><i aria-hidden="true"></i>
+                </button>
+                <button
+                  class="weapon-slot"
+                  type="button"
+                  data-weapon="2"
+                  data-state="empty"
+                  disabled
+                  aria-label="E，武器槽 3 未装备"
+                >
+                  <kbd>E</kbd><span data-weapon-label>未装备</span
+                  ><small data-weapon-mode>槽 3</small
+                  ><i aria-hidden="true"></i>
+                </button>
+                <button
+                  class="weapon-slot"
+                  type="button"
+                  data-weapon="3"
+                  data-state="empty"
+                  disabled
+                  aria-label="R，武器槽 4 未装备"
+                >
+                  <kbd>R</kbd><span data-weapon-label>未装备</span
+                  ><small data-weapon-mode>槽 4</small
+                  ><i aria-hidden="true"></i>
+                </button>
+              </div>
+              <p class="weapon-note" id="weapon-note">
+                单次动作按一次；旋转武器再次按键关闭。未装备的槽位无动作。
+              </p>
+            </div>
+            <p class="control-result" id="control-result" role="status">
+              选好红方与策略后，点击启动对战。
+            </p>
+          </section>
+        </div>
+
+        <section class="keyboard-guide" aria-label="键盘操作说明">
+          <div class="guide-heading">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <path
+                d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M7 15h10"
+              /></svg
+            ><span>操作指南</span>
+          </div>
+          <div class="guide-key">
+            <span><kbd>↑</kbd><kbd>↓</kbd></span
+            >前进 / 后退
+          </div>
+          <div class="guide-key">
+            <span><kbd>←</kbd><kbd>→</kbd></span
+            >左转 / 右转
+          </div>
+          <div class="guide-key">
+            <span><kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd></span
+            >武器槽 1–4
+          </div>
+          <div class="guide-key"><kbd class="esc-key">Esc</kbd>清空输入</div>
+          <p>
+            方向可组合，对向输入抵消。<br />切换窗口暂停双方，返回后自动继续。
+          </p>
+        </section>
+        <p class="demo-disclosure">
+          场景采用简化碰撞模型 · 参数为仿真默认值，不代表真实车辆工程性能。
+        </p>
+      </main>
+      <footer class="site-footer">
+        <span>DG ROBOT WAR <i>© 2026</i></span
+        ><span class="footer-line" aria-hidden="true"></span
+        ><span>小小的动作，无限的可能。</span
+        ><span class="footer-coordinate">MAKE YOUR MOVE ↗</span>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "assetId": "sawblaze",
+  "displayName": "SawBlaze",
+  "maxLinearSpeed": 1,
+  "maxTurnSpeed": 90,
+  "wheelNodes": [
+    "drive_left",
+    "drive_right"
+  ],
+  "actions": [
+    {
+      "key": "Q",
+      "node": "overhead_arm",
+      "kind": "swing",
+      "axis": "Y",
+      "amplitude": 74,
+      "label": "Overhead arm swing"
+    },
+    {
+      "key": "W",
+      "node": "hammer_saw_disk",
+      "kind": "spin",
+      "axis": "Y",
+      "amplitude": 540,
+      "label": "Hammer-saw head spin"
+    }
+  ]
+}

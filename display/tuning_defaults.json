@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "source": "Uncalibrated simulation working RPM after manual weapon activation; independent of authored preview animation speed",
+  "weapon_rpm": {
+    "chaos2": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "behemoth": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "huge": [
+      360,
+      0,
+      0,
+      0
+    ],
+    "hypno_disc": [
+      450,
+      0,
+      0,
+      0
+    ],
+    "minotaur": [
+      600,
+      0,
+      0,
+      0
+    ],
+    "pussycat": [
+      450,
+      0,
+      0,
+      0
+    ],
+    "razer": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sawblaze": [
+      0,
+      600,
+      0,
+      0
+    ],
+    "tombstone": [
+      360,
+      0,
+      0,
+      0
+    ],
+    "shatter": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "activation": "manual_weapon_toggle",
+  "calibration": "uncalibrated_simulation"
+}

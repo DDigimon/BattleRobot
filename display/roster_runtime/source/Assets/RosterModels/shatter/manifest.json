@@ -1,0 +1,83 @@
+{
+  "id": "shatter",
+  "display": "Shatter!",
+  "family": "BattleBots",
+  "tagline": "A mirrored blue and violet shell, four angled roller wheels, and a bright overhead hammer.",
+  "source": "https://battlebots.com/robot/shatter-2019/",
+  "actions": [
+    {
+      "key": "Q",
+      "node": "overhead_arm",
+      "kind": "swing",
+      "axis": "Y",
+      "amplitude": 96,
+      "label": "Overhead hammer swing"
+    }
+  ],
+  "root": "RosterRoot",
+  "formats": [
+    "blend",
+    "glb",
+    "fbx"
+  ],
+  "blender_axes": {
+    "forward": "+X",
+    "left": "+Y",
+    "up": "+Z"
+  },
+  "frames": [
+    1,
+    96
+  ],
+  "fps": 24,
+  "tracks": {
+    "overhead_arm": {
+      "axis": "Y",
+      "keys_degrees": [
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          25,
+          -5
+        ],
+        [
+          37,
+          96
+        ],
+        [
+          44,
+          96
+        ],
+        [
+          69,
+          0
+        ],
+        [
+          96,
+          0
+        ]
+      ]
+    }
+  },
+  "bounds": {
+    "min": [
+      -0.6991433501243591,
+      -0.518500030040741,
+      0.00589597225189209
+    ],
+    "max": [
+      0.8275203704833984,
+      0.518500030040741,
+      1.4881268739700317
+    ]
+  },
+  "part_count": 10,
+  "nominal_scale": "Approximate game art units",
+  "english_controls": "KEYBOARD_CONTROLS.md"
+}

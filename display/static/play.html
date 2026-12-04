@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10181e" />
+    <title>PLAY — DG ROBOT WAR</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/locales/ui.en.js" defer></script>
+    <script src="/static/locales/game.en.js" defer></script>
+    <script src="/static/locales/workshop.en.js" defer></script>
+    <script src="/static/i18n.js" defer></script>
+    <script src="/static/factory_reset.js" defer></script>
+    <script src="/static/global_refresh.js" defer></script>
+    <script src="/static/activity.js" defer></script>
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body data-page="play">
+    <div class="site-shell">
+      <header class="site-header">
+        <a
+          class="brand"
+          href="/setting?robot=chaos2"
+          data-robot-link="setting"
+          aria-label="DG ROBOT WAR 首页"
+        >
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M4 7h17l15 13-15 13H4V7Zm7 7v12h7l7-6-7-6h-7Z"
+              fill="currentColor"
+            />
+            <path d="m26 7 10 9V7H26Z" fill="currentColor" opacity=".5" />
+          </svg>
+          <span>DG ROBOT WAR<small>MECHANICAL PLAYGROUND</small></span>
+        </a>
+        <nav class="page-nav" aria-label="主导航">
+          <a
+            class="nav-link"
+            href="/setting?robot=chaos2"
+            data-robot-link="setting"
+            ><span>01</span> SETTING</a
+          >
+          <a
+            class="nav-link is-current"
+            href="/play?robot=chaos2"
+            data-robot-link="play"
+            aria-current="page"
+            ><span>02</span> PLAY<svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 8h10m-4-4 4 4-4 4" /></svg
+          ></a>
+          <a class="nav-link" href="/wars?robot=chaos2" data-robot-link="wars"
+            ><span>03</span> WARS</a
+          >
+        </nav>
+        <div class="header-tools">
+        <div class="connection-pill">
+          <i class="status-dot" aria-hidden="true"></i
+          ><span id="health" data-state="connecting" role="status"
+            >正在连接</span
+          >
+        </div>
+          <label class="language-control">
+            <span class="sr-only">界面语言</span>
+            <select id="ui-language" aria-label="界面语言">
+              <option value="en">English</option>
+              <option value="zh">中文</option>
+            </select>
+          </label>
+          <span id="ui-language-status" class="sr-only" role="status"></span>
+        </div>
+      </header>
+
+      <main class="play-main">
+        <div class="play-intro">
+          <div>
+            <p class="eyebrow">
+              <span class="section-number">02 /</span> PLAY /
+              <span data-robot-name>CHAOS 2</span>
+            </p>
+            <h1>驾驶，<em>出手。</em></h1>
+            <p>
+              <span data-robot-role>掀板战斗机器人</span
+              ><span class="demo-inline">演示驾驶</span
+              ><span
+                class="play-selection-status"
+                id="selection-status"
+                role="status"
+                >正在确认所选机器人</span
+              >
+            </p>
+          </div>
+          <div class="play-actions">
+            <a
+              class="back-link wars-entry-link"
+              id="enter-wars"
+              href="/wars?robot=chaos2"
+              data-robot-link="wars"
+              ><span id="wars-entry-label">继承调参，进入 WARS</span
+              ><svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 10h12m-5-5 5 5-5 5" /></svg
+            ></a>
+            <a
+              class="back-link"
+              href="/setting?robot=chaos2"
+              data-robot-link="setting"
+              ><svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M16 10H4m5-5-5 5 5 5" /></svg
+              >切换机器人</a
+            >
+          </div>
+        </div>
+
+        <p class="wars-entry-status" id="wars-entry-status" role="status">
+          自动应用有效调参，再将双方归位、恢复满电与 HP，关闭武器。刷新 WARS
+          不会重置。
+        </p>
+
+        <section
+          class="round-card"
+          id="round-card"
+          aria-labelledby="round-number"
+          data-state="pending"
+        >
+          <div>
+            <h2 id="round-number">模拟准备</h2>
+            <p>
+              换机或重置模拟会将双方归位，停止运动与武器，并恢复满电和目标 HP。
+              刷新页面保留电量与 HP；操作期间不能换电。
+            </p>
+            <p id="round-state" role="status">正在确认模拟状态</p>
+          </div>
+          <button id="round-start" type="button" disabled>重置模拟</button>
+        </section>
+
+        <section
+          class="battery-card"
+          id="battery-card"
+          data-state="unknown"
+          aria-labelledby="battery-title"
+        >
+          <div class="battery-gauge">
+            <div class="battery-heading">
+              <h2 id="battery-title">电池 <span>仿真能量</span></h2>
+              <strong id="battery-percent">—</strong>
+            </div>
+            <progress
+              id="battery-level"
+              max="100"
+              value="0"
+              aria-label="电池剩余电量"
+              aria-valuetext="等待电池确认"
+            ></progress>
+            <p id="battery-state" role="status">等待电池状态与配置确认</p>
+          </div>
+          <dl class="battery-metrics">
+            <div>
+              <dt>剩余 / 总能量</dt>
+              <dd id="battery-energy">— Wh</dd>
+            </div>
+            <div>
+              <dt>瞬时功率估算（仿真）</dt>
+              <dd id="battery-power">— W</dd>
+            </div>
+            <div>
+              <dt>总重（含电池）</dt>
+              <dd id="battery-total-mass">— kg</dd>
+            </div>
+            <div>
+              <dt>电池重量</dt>
+              <dd id="battery-mass">— kg</dd>
+            </div>
+            <div>
+              <dt>本机最大 HP</dt>
+              <dd id="robot-max-hp">— HP</dd>
+            </div>
+            <div>
+              <dt>预计剩余时间</dt>
+              <dd id="battery-runtime">—</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="play-workspace">
+          <section class="play-stage" aria-labelledby="live-title">
+            <div class="view-heading">
+              <h2 id="live-title">
+                <span class="crosshair" aria-hidden="true">+</span> LIVE VIEW
+              </h2>
+              <span class="view-tag"
+                >演示配置 <span id="motor-speed">—</span></span
+              >
+            </div>
+            <div class="arena-view-caption" aria-label="场地方与视角">
+              <span class="arena-side arena-side-blue"
+                >蓝方 · <span data-robot-name>CHAOS 2</span></span
+              >
+              <span class="arena-side arena-side-red"
+                >红方 · Pussycat 目标</span
+              >
+              <span class="arena-camera-note">固定斜俯视 · 全场视野</span>
+            </div>
+            <div
+              class="target-health"
+              id="target-hp-panel"
+              data-state="unknown"
+            >
+              <div class="target-health-heading">
+                <span>Pussycat 目标 HP <small>仿真伤害</small></span
+                ><strong id="target-hp-value">— / — HP</strong>
+              </div>
+              <progress
+                id="target-hp-bar"
+                max="100"
+                value="0"
+                aria-label="Pussycat 目标剩余 HP"
+                aria-valuetext="等待目标 HP 确认"
+              ></progress>
+              <p id="target-hp-state" role="status">等待目标 HP 确认</p>
+            </div>
+            <div
+              class="robot-view play-view"
+              id="unity-view"
+              tabindex="0"
+              aria-label="蓝方斜上方的固定全场视角，可见车身侧面和场地纵深；请点击启用操作按钮接管"
+            >
+              <img
+                id="unity-frame"
+                alt="Unity 场地的固定斜俯视画面，可见车身侧面和全场，蓝方为操作机器人，红方为目标"
+                hidden
+              />
+              <div class="view-empty">
+                <span class="empty-cross" aria-hidden="true">+</span>
+                <p id="view-message" role="status">正在接入所选机器人画面</p>
+                <span>ROBOT VIEW</span>
+              </div>
+              <span class="frame-corner corner-tl" aria-hidden="true"></span
+              ><span class="frame-corner corner-tr" aria-hidden="true"></span
+              ><span class="frame-corner corner-bl" aria-hidden="true"></span
+              ><span class="frame-corner corner-br" aria-hidden="true"></span>
+              <div class="view-overlay">
+                <span class="live-label"
+                  ><i aria-hidden="true"></i
+                  ><span id="frame-state">等待画面</span></span
+                ><span class="overlay-id" data-robot-name>CHAOS 2</span>
+              </div>
+              <div class="view-bottom-hint">
+                <span class="tiny-cross" aria-hidden="true">+</span
+                >点击「启用操作」，开始驾驶
+              </div>
+            </div>
+            <dl class="stage-telemetry">
+              <div>
+                <dt>显示帧率</dt>
+                <dd id="frame-fps">—</dd>
+              </div>
+              <div>
+                <dt>采集帧率</dt>
+                <dd id="capture-fps">—</dd>
+              </div>
+              <div>
+                <dt>控制延迟</dt>
+                <dd id="control-rtt">—</dd>
+              </div>
+              <div class="position-metric">
+                <dt>场地位置 <span>X / Z</span></dt>
+                <dd id="robot-position">—</dd>
+              </div>
+              <div>
+                <dt>车体朝向</dt>
+                <dd id="robot-heading">—</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section
+            class="control-panel"
+            id="keyboard-panel"
+            tabindex="-1"
+            aria-labelledby="control-title"
+          >
+            <div class="control-heading">
+              <div>
+                <p class="eyebrow">YOUR CONTROL</p>
+                <h2 id="control-title">
+                  <span data-robot-name>CHAOS 2</span>，准备出发。
+                </h2>
+              </div>
+              <span class="panel-index" aria-hidden="true">↗</span>
+            </div>
+            <button
+              class="enable-button"
+              id="keyboard-toggle"
+              type="button"
+              aria-pressed="false"
+              disabled
+            >
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path
+                  d="m7 4 9 6-9 6V4Z"
+                  fill="currentColor"
+                  stroke="none"
+                /></svg
+              ><span>启用操作</span>
+            </button>
+            <p class="keyboard-status" id="keyboard-status" role="status">
+              正在连接控制服务
+            </p>
+
+            <div class="drive-control">
+              <div class="control-section-heading">
+                <h3>驾驶</h3>
+                <span>按住移动 · 松开停止</span>
+              </div>
+              <div
+                class="direction-pad"
+                role="group"
+                aria-label="驾驶方向，可组合前后与转向"
+              >
+                <button
+                  class="drive-up"
+                  type="button"
+                  data-move="ArrowUp"
+                  aria-label="前进，按住上箭头"
+                  aria-pressed="false"
+                  disabled
+                >
+                  <span aria-hidden="true">↑</span><small>前进</small>
+                </button>
+                <button
+                  class="drive-left"
+                  type="button"
+                  data-move="ArrowLeft"
+                  aria-label="左转，按住左箭头"
+                  aria-pressed="false"
+                  disabled
+                >
+                  <span aria-hidden="true">←</span><small>左转</small>
+                </button>
+                <span class="drive-center" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="M12 3v4m0 10v4M3 12h4m10 0h4" />
+                    <circle cx="12" cy="12" r="3" /></svg
+                ></span>
+                <button
+                  class="drive-right"
+                  type="button"
+                  data-move="ArrowRight"
+                  aria-label="右转，按住右箭头"
+                  aria-pressed="false"
+                  disabled
+                >
+                  <span aria-hidden="true">→</span><small>右转</small>
+                </button>
+                <button
+                  class="drive-down"
+                  type="button"
+                  data-move="ArrowDown"
+                  aria-label="后退，按住下箭头"
+                  aria-pressed="false"
+                  disabled
+                >
+                  <span aria-hidden="true">↓</span><small>后退</small>
+                </button>
+              </div>
+              <dl class="drive-readout" aria-label="Unity 实际驱动输入">
+                <div>
+                  <dt>前后输入</dt>
+                  <dd id="drive-forward">—</dd>
+                </div>
+                <div>
+                  <dt>转向输入</dt>
+                  <dd id="drive-turn">—</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="weapon-control">
+              <div class="control-section-heading">
+                <h3>武器配置 <span>Q / W / E / R</span></h3>
+                <span class="weapon-state" id="weapon-state" role="status"
+                  >—</span
+                >
+              </div>
+              <div
+                class="weapon-slots"
+                id="weapon-slots"
+                role="group"
+                aria-label="所选机器人的四个武器槽"
+              >
+                <button
+                  class="weapon-slot"
+                  type="button"
+                  data-weapon="0"
+                  data-state="ready"
+                  disabled
+                  aria-label="Q，武器槽 1，掀板"
+                >
+                  <kbd>Q</kbd><span data-weapon-label>掀板</span
+                  ><small data-weapon-mode>单次开合</small
+                  ><i aria-hidden="true"></i>
+                </button>
+                <button
+                  class="weapon-slot"
+                  type="button"
+                  data-weapon="1"
+                  data-state="empty"
+                  disabled
+                  aria-label="W，武器槽 2 未装备"
+                >
+                  <kbd>W</kbd><span data-weapon-label>未装备</span
+                  ><small data-weapon-mode>槽 2</small
+                  ><i aria-hidden="true"></i>
+                </button>
+                <button
+                  class="weapon-slot"
+                  type="button"
+                  data-weapon="2"
+                  data-state="empty"
+                  disabled
+                  aria-label="E，武器槽 3 未装备"
+                >
+                  <kbd>E</kbd><span data-weapon-label>未装备</span
+                  ><small data-weapon-mode>槽 3</small
+                  ><i aria-hidden="true"></i>
+                </button>
+                <button
+                  class="weapon-slot"
+                  type="button"
+                  data-weapon="3"
+                  data-state="empty"
+                  disabled
+                  aria-label="R，武器槽 4 未装备"
+                >
+                  <kbd>R</kbd><span data-weapon-label>未装备</span
+                  ><small data-weapon-mode>槽 4</small
+                  ><i aria-hidden="true"></i>
+                </button>
+              </div>
+              <p class="weapon-note" id="weapon-note">
+                单次动作按一次；旋转武器再次按键关闭。未装备的槽位无动作。
+              </p>
+            </div>
+            <p class="control-result" id="control-result" role="status">
+              所选机器人加载后，点击启用操作开始驾驶。
+            </p>
+          </section>
+        </div>
+
+        <section
+          class="debug-panel"
+          id="debug-panel"
+          aria-labelledby="debug-title"
+          aria-describedby="debug-edit-note"
+        >
+          <div class="debug-panel-heading">
+            <div>
+              <p class="eyebrow">
+                TUNING / <span data-robot-name>CHAOS 2</span>
+              </p>
+              <h2 id="debug-title">调试参数<span>仿真参数</span></h2>
+            </div>
+            <div class="debug-access">
+              <p id="debug-edit-state" data-state="loading" role="status">
+                正在确认参数编辑状态
+              </p>
+              <p id="debug-edit-note">退出操作后可修改调试参数</p>
+            </div>
+          </div>
+          <p class="debug-force-note">
+            旋转武器的 RPM
+            是按键开启后的目标工作转速；应用参数、换机或重置模拟不会自动启动武器。
+          </p>
+          <fieldset class="debug-fields" id="debug-fields" disabled>
+            <legend class="sr-only">当前机器人的驾驶与武器演示参数</legend>
+            <div class="debug-parameter-group">
+              <h3>驾驶</h3>
+              <div class="debug-control">
+                <div class="debug-control-heading">
+                  <label for="debug-drive-range">前进 / 后退速度上限</label
+                  ><span>0–5 m/s</span>
+                </div>
+                <div class="debug-input-pair">
+                  <input
+                    id="debug-drive-range"
+                    type="range"
+                    min="0"
+                    max="5"
+                    step="0.05"
+                    value="1"
+                    data-tuning="drive_speed_m_s"
+                  />
+                  <div class="debug-number-wrap">
+                    <input
+                      id="debug-drive-number"
+                      type="number"
+                      min="0"
+                      max="5"
+                      step="0.05"
+                      value="1"
+                      data-tuning="drive_speed_m_s"
+                      aria-label="前进与后退速度上限数值"
+                    /><span>m/s</span>
+                  </div>
+                </div>
+              </div>
+              <div class="debug-control">
+                <div class="debug-control-heading">
+                  <label for="debug-turn-range">转向速度上限</label
+                  ><span>0–360 °/s</span>
+                </div>
+                <div class="debug-input-pair">
+                  <input
+                    id="debug-turn-range"
+                    type="range"
+                    min="0"
+                    max="360"
+                    step="5"
+                    value="90"
+                    data-tuning="turn_speed_deg_s"
+                  />
+                  <div class="debug-number-wrap">
+                    <input
+                      id="debug-turn-number"
+                      type="number"
+                      min="0"
+                      max="360"
+                      step="5"
+                      value="90"
+                      data-tuning="turn_speed_deg_s"
+                      aria-label="转向速度上限数值"
+                    /><span>°/s</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="debug-parameter-group">
+              <h3>已装备武器</h3>
+              <div class="debug-weapon-list" id="debug-weapons">
+                <div
+                  class="debug-control debug-weapon-control"
+                  data-debug-slot="0"
+                  hidden
+                >
+                  <div class="debug-control-heading">
+                    <label for="debug-weapon-0-range" data-tuning-label
+                      >武器速度</label
+                    ><span class="debug-slot-key">Q</span>
+                  </div>
+                  <div class="debug-input-pair">
+                    <input
+                      id="debug-weapon-0-range"
+                      type="range"
+                      min="0.25"
+                      max="4"
+                      step="0.05"
+                      value="1"
+                      data-tuning-range
+                    />
+                    <div class="debug-number-wrap">
+                      <input
+                        id="debug-weapon-0-number"
+                        type="number"
+                        min="0.25"
+                        max="4"
+                        step="0.05"
+                        value="1"
+                        data-tuning-number
+                        aria-label="Q 武器速度数值"
+                      /><span data-tuning-unit>倍</span>
+                    </div>
+                  </div>
+                  <div class="debug-control-caption">
+                    <span data-cycle-duration>完整周期：—</span
+                    ><small data-tuning-actual>实际生效：—</small>
+                  </div>
+                </div>
+                <div
+                  class="debug-control debug-weapon-control"
+                  data-debug-slot="1"
+                  hidden
+                >
+                  <div class="debug-control-heading">
+                    <label for="debug-weapon-1-range" data-tuning-label
+                      >武器速度</label
+                    ><span class="debug-slot-key">W</span>
+                  </div>
+                  <div class="debug-input-pair">
+                    <input
+                      id="debug-weapon-1-range"
+                      type="range"
+                      min="0.25"
+                      max="4"
+                      step="0.05"
+                      value="1"
+                      data-tuning-range
+                    />
+                    <div class="debug-number-wrap">
+                      <input
+                        id="debug-weapon-1-number"
+                        type="number"
+                        min="0.25"
+                        max="4"
+                        step="0.05"
+                        value="1"
+                        data-tuning-number
+                        aria-label="W 武器速度数值"
+                      /><span data-tuning-unit>倍</span>
+                    </div>
+                  </div>
+                  <div class="debug-control-caption">
+                    <span data-cycle-duration>完整周期：—</span
+                    ><small data-tuning-actual>实际生效：—</small>
+                  </div>
+                </div>
+                <div
+                  class="debug-control debug-weapon-control"
+                  data-debug-slot="2"
+                  hidden
+                >
+                  <div class="debug-control-heading">
+                    <label for="debug-weapon-2-range" data-tuning-label
+                      >武器速度</label
+                    ><span class="debug-slot-key">E</span>
+                  </div>
+                  <div class="debug-input-pair">
+                    <input
+                      id="debug-weapon-2-range"
+                      type="range"
+                      min="0.25"
+                      max="4"
+                      step="0.05"
+                      value="1"
+                      data-tuning-range
+                    />
+                    <div class="debug-number-wrap">
+                      <input
+                        id="debug-weapon-2-number"
+                        type="number"
+                        min="0.25"
+                        max="4"
+                        step="0.05"
+                        value="1"
+                        data-tuning-number
+                        aria-label="E 武器速度数值"
+                      /><span data-tuning-unit>倍</span>
+                    </div>
+                  </div>
+                  <div class="debug-control-caption">
+                    <span data-cycle-duration>完整周期：—</span
+                    ><small data-tuning-actual>实际生效：—</small>
+                  </div>
+                </div>
+                <div
+                  class="debug-control debug-weapon-control"
+                  data-debug-slot="3"
+                  hidden
+                >
+                  <div class="debug-control-heading">
+                    <label for="debug-weapon-3-range" data-tuning-label
+                      >武器速度</label
+                    ><span class="debug-slot-key">R</span>
+                  </div>
+                  <div class="debug-input-pair">
+                    <input
+                      id="debug-weapon-3-range"
+                      type="range"
+                      min="0.25"
+                      max="4"
+                      step="0.05"
+                      value="1"
+                      data-tuning-range
+                    />
+                    <div class="debug-number-wrap">
+                      <input
+                        id="debug-weapon-3-number"
+                        type="number"
+                        min="0.25"
+                        max="4"
+                        step="0.05"
+                        value="1"
+                        data-tuning-number
+                        aria-label="R 武器速度数值"
+                      /><span data-tuning-unit>倍</span>
+                    </div>
+                  </div>
+                  <div class="debug-control-caption">
+                    <span data-cycle-duration>完整周期：—</span
+                    ><small data-tuning-actual>实际生效：—</small>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="debug-control debug-grip-control"
+                id="debug-grip-group"
+                hidden
+              >
+                <div class="debug-control-heading">
+                  <label for="debug-grip-range">夹力上限（仿真）</label
+                  ><span>N</span>
+                </div>
+                <div class="debug-input-pair">
+                  <input
+                    id="debug-grip-range"
+                    type="range"
+                    min="0"
+                    max="5000"
+                    step="50"
+                    value="1000"
+                  />
+                  <div class="debug-number-wrap">
+                    <input
+                      id="debug-grip-number"
+                      type="number"
+                      min="0"
+                      max="5000"
+                      step="50"
+                      value="1000"
+                      aria-label="Razer 仿真夹力上限数值"
+                    /><span>N</span>
+                  </div>
+                </div>
+                <div class="debug-control-caption">
+                  <span>0 N 不施加主动夹力</span
+                  ><small id="debug-grip-actual">上限设定：—</small>
+                </div>
+                <p class="debug-grip-note">
+                  操作时按 Q 闭合并保持，再按 Q 松开。能否夹住取决于实际接触。
+                </p>
+              </div>
+            </div>
+          </fieldset>
+          <div class="debug-application">
+            <div class="debug-edit-state">
+              <span class="debug-dirty" id="debug-dirty">暂无未应用更改</span>
+              <p>恢复默认后，点击应用参数生效。</p>
+            </div>
+            <div class="debug-application-actions">
+              <button
+                class="debug-reset"
+                id="debug-reset"
+                type="button"
+                disabled
+              >
+                恢复默认值</button
+              ><button
+                class="debug-apply"
+                id="debug-apply"
+                type="button"
+                disabled
+              >
+                应用参数<svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M3 10h13m-5-5 5 5-5 5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="debug-feedback">
+            <p id="debug-status" role="status">正在读取当前机器人的参数。</p>
+            <p id="debug-applied">设定上限：等待确认</p>
+            <p id="debug-measured-speed">实测行驶速度：—</p>
+          </div>
+          <section
+            class="battery-config"
+            aria-labelledby="battery-config-title"
+          >
+            <div class="battery-config-heading">
+              <h3 id="battery-config-title">电池参数 <span>仿真配置</span></h3>
+              <p>
+                退出操作后可修改；恢复机器人默认参数不影响电池参数和剩余能量。
+              </p>
+            </div>
+            <fieldset id="battery-fields" disabled>
+              <legend class="sr-only">电池电压、容量与重量</legend>
+              <label for="battery-voltage"
+                >额定电压
+                <span class="battery-input"
+                  ><input
+                    id="battery-voltage"
+                    type="number"
+                    min="6"
+                    max="72"
+                    step="any"
+                    value="24"
+                  /><span>V</span></span
+                >
+              </label>
+              <label for="battery-capacity"
+                >电池容量
+                <span class="battery-input"
+                  ><input
+                    id="battery-capacity"
+                    type="number"
+                    min="0.1"
+                    max="50"
+                    step="any"
+                    value="5"
+                  /><span>Ah</span></span
+                >
+              </label>
+              <label for="battery-weight"
+                >电池重量
+                <span class="battery-input"
+                  ><input
+                    id="battery-weight"
+                    type="number"
+                    min="0.1"
+                    max="30"
+                    step="any"
+                    value="6"
+                  /><span>kg</span></span
+                >
+              </label>
+              <button
+                id="battery-install"
+                class="debug-apply"
+                type="button"
+                disabled
+              >
+                应用电池参数
+              </button>
+            </fieldset>
+            <p id="battery-dirty">电池配置待载入</p>
+            <p id="battery-config-state" role="status">正在读取电池配置</p>
+            <p id="battery-applied">等待电池参数生效确认</p>
+            <p class="battery-note">
+              调整电压、容量或重量不会增加剩余能量；容量调低时，剩余能量上限随之降低，耗尽后保持停机。
+            </p>
+            <p class="battery-note">
+              启动、驾驶与武器会消耗能量；调高速度、转速或夹力会增加相应负载的估算耗电。能量与功率未经实机校准。
+            </p>
+          </section>
+          <section class="debug-target" aria-labelledby="debug-target-title">
+            <div class="debug-target-heading">
+              <div>
+                <h3 id="debug-target-title">Pussycat 被动目标</h3>
+                <p id="debug-target-status" role="status">等待场景确认</p>
+              </div>
+              <button
+                class="debug-target-reset"
+                id="debug-target-reset"
+                type="button"
+                disabled
+              >
+                重置目标位置<svg viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M4 7a5.5 5.5 0 1 1-.2 4M4 3v4h4" />
+                </svg>
+              </button>
+            </div>
+            <div class="target-hit-summary">
+              <p id="debug-target-hp-state" role="status">目标 HP 尚未同步</p>
+              <p id="target-hit-last">命中信息待确认</p>
+            </div>
+            <dl class="debug-target-metrics">
+              <div>
+                <dt>目标质量（仿真）</dt>
+                <dd id="debug-target-mass">—</dd>
+              </div>
+              <div>
+                <dt>接触 / 夹持</dt>
+                <dd id="debug-target-contact">—</dd>
+              </div>
+              <div>
+                <dt>接触力估计</dt>
+                <dd id="debug-target-force">—</dd>
+              </div>
+            </dl>
+            <p class="debug-target-note">
+              连接后加入场地，离开页面后移除。目标不主动攻击；退出操作后可重置位置，保留当前参数。
+            </p>
+            <p class="debug-force-note">
+              接触力估计包含碰撞冲击，可能短时高于夹力上限。质量与夹力采用仿真默认值。
+            </p>
+            <p class="debug-force-note">
+              推铲和车体碰撞不扣血；换机或重置模拟恢复
+              HP，单独重置目标位置不回血。目标击毁后保留物理残骸。
+            </p>
+          </section>
+        </section>
+
+        <section class="keyboard-guide" aria-label="键盘操作说明">
+          <div class="guide-heading">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <path
+                d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M7 15h10"
+              /></svg
+            ><span>操作指南</span>
+          </div>
+          <div class="guide-key">
+            <span><kbd>↑</kbd><kbd>↓</kbd></span
+            >前进 / 后退
+          </div>
+          <div class="guide-key">
+            <span><kbd>←</kbd><kbd>→</kbd></span
+            >左转 / 右转
+          </div>
+          <div class="guide-key">
+            <span><kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd></span
+            >武器槽 1–4
+          </div>
+          <div class="guide-key"><kbd class="esc-key">Esc</kbd>退出操作</div>
+          <p>方向可组合，对向输入抵消。<br />切换窗口后需重新启用。</p>
+        </section>
+        <p class="demo-disclosure">
+          调试场景采用简化碰撞模型 · 参数为仿真默认值，不代表真实车辆工程性能。
+        </p>
+      </main>
+      <footer class="site-footer">
+        <span>DG ROBOT WAR <i>© 2026</i></span
+        ><span class="footer-line" aria-hidden="true"></span
+        ><span>小小的动作，无限的可能。</span
+        ><span class="footer-coordinate">MAKE YOUR MOVE ↗</span>
+      </footer>
+    </div>
+  </body>
+</html>

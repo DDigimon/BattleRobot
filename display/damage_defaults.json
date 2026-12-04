@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "model": "estimated_weapon_damage_v1",
+  "damage_model": "contact_energy_v1",
+  "simulated": true,
+  "weapon_damage_scale": 0.01,
+  "max_hp": 1000,
+  "min_contact_impulse_ns": 0.01,
+  "min_joint_tip_speed_m_s": 0.05,
+  "tangential_work_factor": 0.35,
+  "cap_to_joint_kinetic_energy": true,
+  "source_of_mass_and_inertia": "runtime_rigidbody",
+  "calibration_note": "Uncalibrated game-balance coefficients differentiated by weapon type. Runtime mass, inertia, joint speed and verified contact determine actual damage; these coefficients are not measurements of real-world performance.",
+  "weapons": [
+    {
+      "robot_id": "chaos2",
+      "slot": 0,
+      "kind": "none",
+      "hp_per_joule": 0,
+      "hp_per_n_s": 0
+    },
+    {
+      "robot_id": "behemoth",
+      "slot": 0,
+      "kind": "none",
+      "hp_per_joule": 0,
+      "hp_per_n_s": 0
+    },
+    {
+      "robot_id": "huge",
+      "slot": 0,
+      "kind": "spin",
+      "hp_per_joule": 1.1,
+      "hp_per_n_s": 0
+    },
+    {
+      "robot_id": "hypno_disc",
+      "slot": 0,
+      "kind": "spin",
+      "hp_per_joule": 0.9,
+      "hp_per_n_s": 0
+    },
+    {
+      "robot_id": "minotaur",
+      "slot": 0,
+      "kind": "spin",
+      "hp_per_joule": 0.2,
+      "hp_per_n_s": 0
+    },
+    {
+      "robot_id": "pussycat",
+      "slot": 0,
+      "kind": "spin",
+      "hp_per_joule": 0.75,
+      "hp_per_n_s": 0
+    },
+    {
+      "robot_id": "razer",
+      "slot": 0,
+      "kind": "grip",
+      "hp_per_joule": 0,
+      "hp_per_n_s": 0.35
+    },
+    {
+      "robot_id": "sawblaze",
+      "slot": 0,
+      "kind": "none",
+      "hp_per_joule": 0,
+      "hp_per_n_s": 0
+    },
+    {
+      "robot_id": "sawblaze",
+      "slot": 1,
+      "kind": "spin",
+      "hp_per_joule": 1.45,
+      "hp_per_n_s": 0
+    },
+    {
+      "robot_id": "shatter",
+      "slot": 0,
+      "kind": "swing",
+      "hp_per_joule": 1.8,
+      "hp_per_n_s": 0
+    },
+    {
+      "robot_id": "tombstone",
+      "slot": 0,
+      "kind": "spin",
+      "hp_per_joule": 1.35,
+      "hp_per_n_s": 0
+    }
+  ],
+  "balance_revision": "weapon_profiles_2026_12_01_v2"
+}

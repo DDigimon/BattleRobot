@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "model": "estimated_electrical_v1",
+  "simulated": true,
+  "startup_energy_wh": 0.25,
+  "defaults": {
+    "voltage_v": 24,
+    "capacity_ah": 5,
+    "mass_kg": 6
+  },
+  "limits": {
+    "voltage_v": {
+      "min": 6,
+      "max": 72,
+      "step": 0.1,
+      "unit": "V"
+    },
+    "capacity_ah": {
+      "min": 0.1,
+      "max": 50,
+      "step": 0.1,
+      "unit": "Ah"
+    },
+    "mass_kg": {
+      "min": 0.1,
+      "max": 30,
+      "step": 0.1,
+      "unit": "kg"
+    }
+  },
+  "mass_source": {
+    "path": "data/elements/mass_catalog.json",
+    "sha256": "b75c48c17395a880bad42ce4f89e6b130d67ee752208852f99d1542179d00d03",
+    "basis": "Reference complete robot mass already includes one 6 kg simulation battery; component masses are game estimates, not measurements."
+  },
+  "robots": {
+    "chaos2": {
+      "reference_total_mass_kg": 79.4,
+      "reference_battery_mass_kg": 6.0
+    },
+    "hypno_disc": {
+      "reference_total_mass_kg": 79.2,
+      "reference_battery_mass_kg": 6.0
+    },
+    "pussycat": {
+      "reference_total_mass_kg": 97.0,
+      "reference_battery_mass_kg": 6.0
+    },
+    "razer": {
+      "reference_total_mass_kg": 96.0,
+      "reference_battery_mass_kg": 6.0
+    },
+    "behemoth": {
+      "reference_total_mass_kg": 110.0,
+      "reference_battery_mass_kg": 6.0
+    },
+    "tombstone": {
+      "reference_total_mass_kg": 113.4,
+      "reference_battery_mass_kg": 6.0
+    },
+    "minotaur": {
+      "reference_total_mass_kg": 113.4,
+      "reference_battery_mass_kg": 6.0
+    },
+    "huge": {
+      "reference_total_mass_kg": 113.4,
+      "reference_battery_mass_kg": 6.0
+    },
+    "sawblaze": {
+      "reference_total_mass_kg": 113.4,
+      "reference_battery_mass_kg": 6.0
+    },
+    "shatter": {
+      "reference_total_mass_kg": 113.4,
+      "reference_battery_mass_kg": 6.0
+    }
+  }
+}

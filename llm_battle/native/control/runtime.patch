@@ -1,0 +1,97 @@
+--- a/Assets/Scripts/WarsBattleRuntime.cs
++++ b/Assets/Scripts/WarsBattleRuntime.cs
+@@ -20,6 +20,7 @@
+         public RosterPlayerBridge Bridge;
+         public RosterRobot Blue { get; private set; }
+         public RosterRobot Red { get; private set; }
++        public bool ExternalAgentRed { get; private set; }
+         public bool Running => _phase == "running";
+         public bool Paused => _phase == "paused";
+         public bool Started => _state != null && _state.started;
+@@ -42,6 +43,7 @@
+         WarsIntent _intent;
+         WarsCheckpoint _state;
+         WarsConnection _connection;
++        WarsExternalRedControl _externalRed;
+         WarsAiSnapshot _ai = new WarsAiSnapshot();
+         string _directory, _checkpoint, _phase = "ready", _error = "", _lastIntentBody;
+         double _nextPublish, _nextSave;
+@@ -55,6 +57,8 @@
+         public void Initialize(RosterPlayerBridge bridge, string directory, RoundCoordinator rounds)
+         {
+             Bridge = bridge; _bridge = bridge; _directory = directory; _rounds = rounds;
++            ExternalAgentRed = Array.IndexOf(Environment.GetCommandLineArgs(), "--llm-duel") >= 0;
++            if (ExternalAgentRed) _externalRed = new WarsExternalRedControl(directory);
+             _blueArmorHp.Clear(); _redArmorHp.Clear();
+             string participantDirectory = Path.Combine(directory, "wars"); Directory.CreateDirectory(participantDirectory);
+             _checkpoint = Path.Combine(participantDirectory, "match_checkpoint.json");
+@@ -202,6 +206,10 @@
+                     }
+                     if (Terminal) { SetPhase(string.IsNullOrEmpty(_error) ? "finished" : "error"); SuspendBoth(); }
+                 } else if (Started && !Terminal) { Pause(); }
++                if (_externalRed != null)
++                    _externalRed.Tick(Red, MatchId, _intent?.round_id ?? "", _intent?.round_revision ?? -1,
++                        _intent?.selection_revision ?? -1, _connectionId, _connection?.session_started_at ?? 0,
++                        _bound && RoundReady && _phase != "error", CanControl("red"), _phase, Now());
+                 if (Started && _bound && now >= _nextSave) { SaveCheckpoint(); _nextSave = now + .5; }
+             } catch (Exception error) {
+                 PauseForError(error);
+@@ -507,18 +515,23 @@
+                 end_reason = _state?.end_reason ?? "", error = _error, manual_stop_allowed = false,
+                 active_seconds = (_state?.active_microseconds ?? 0) / (double)MicrosecondsPerSecond,
+                 active_limit_seconds = ActiveLimitSeconds, judging_required = Terminal && _state.end_reason == "time_limit",
++                external_agent = ExternalAgentRed,
+                 participants = new WarsParticipants { blue = Participant("blue", Blue, _blueHp), red = Participant("red", Red, _redHp) } };
+         }
+         WarsParticipantSnapshot Participant(string side, RosterRobot robot, TargetHealthRuntime health)
+         {
+             if (robot == null) return null;
++            bool external = side == "red" && ExternalAgentRed;
+             return new WarsParticipantSnapshot { side = side, robot_id = robot.Id, control = side == "blue" ? "human" : "actions_ai",
++                external_agent = external,
+                 hp = health.Snapshot(), battery = robot.Battery.Snapshot(), powered = robot.Battery.Powered,
+                 tuning_revision = robot.TuningRevision, tuning_id = robot.TuningId, tuning_error = robot.TuningError ?? "",
+                 applied_tuning = robot.AppliedTuning != null ? robot.AppliedTuning.Copy() : null,
+                 power_latched = Started && !Terminal, alive = IsAlive(side), position = robot.Physics.Body.position,
+                 heading_deg = robot.Physics.Heading, ai = side == "red" ? new WarsAiSnapshot {
+-                    algorithm = Algorithm, running = Running && _ai.running, intent = _ai.intent, state = _ai.state, error = _ai.error } : null };
++                    algorithm = Algorithm, running = !external && Running && _ai.running,
++                    intent = external ? "ExternalAgent" : _ai.intent, state = external ? "ExternalAgent" : _ai.state,
++                    error = external ? "" : _ai.error } : null };
+         }
+         void Publish(double now)
+         {
+@@ -574,7 +587,8 @@
+         public bool started, manual_paused; public double updated_at;
+     }
+     [Serializable] public sealed class WarsConnection {
+-        public string match_id, session_id; public long revision, seq; public bool connected; public double updated_at, sent_at, valid_until;
++        public string match_id, session_id; public long revision, seq; public bool connected;
++        public double updated_at, sent_at, valid_until, session_started_at;
+     }
+     [Serializable] public sealed class WarsCheckpoint {
+         public int version = 1; public string match_id, blue_robot_id, red_robot_id, algorithm, round_id, start_id, winner_side, end_reason;
+@@ -584,11 +598,11 @@
+     [Serializable] public sealed class WarsBodyPose { public string name; public Vector3 position, velocity, angular_velocity; public Quaternion rotation; }
+     [Serializable] public sealed class WarsSnapshot {
+         public int version, pid, active_limit_seconds; public double updated_at, active_seconds; public string match_id, round_id, blue_robot_id, red_robot_id, algorithm, phase, winner_side, end_reason, error;
+-        public long revision, selection_revision, round_revision; public bool started, paused, terminal, manual_paused, manual_stop_allowed, judging_required; public WarsParticipants participants;
++        public long revision, selection_revision, round_revision; public bool started, paused, terminal, manual_paused, manual_stop_allowed, judging_required, external_agent; public WarsParticipants participants;
+     }
+     [Serializable] public sealed class WarsParticipants { public WarsParticipantSnapshot blue, red; }
+     [Serializable] public sealed class WarsParticipantSnapshot {
+-        public string side, robot_id, control, tuning_id, tuning_error; public long tuning_revision; public TuningValues applied_tuning; public TargetHealthSnapshot hp; public BatterySnapshot battery; public bool powered, power_latched, alive;
++        public string side, robot_id, control, tuning_id, tuning_error; public long tuning_revision; public TuningValues applied_tuning; public TargetHealthSnapshot hp; public BatterySnapshot battery; public bool powered, power_latched, alive, external_agent;
+         public Vector3 position; public float heading_deg; public WarsAiSnapshot ai;
+     }
+     [Serializable] public sealed class WarsAiSnapshot { public string algorithm = "hybrid", intent = "", state = "", error = ""; public bool running; }
+--- a/Assets/RobotActions/Integration/WarsActionsDriver.cs
++++ b/Assets/RobotActions/Integration/WarsActionsDriver.cs
+@@ -17,6 +17,7 @@
+         void Update()
+         {
+             if (Runtime == null) return;
++            if (Runtime.ExternalAgentRed) { enabled = false; return; }
+             string identity = Runtime.MatchId + "/" + Runtime.Red?.Id + "/" + Runtime.Algorithm;
+             try {
+                 if (identity != _identity) {

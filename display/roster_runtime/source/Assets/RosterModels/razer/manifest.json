@@ -1,0 +1,83 @@
+{
+  "id": "razer",
+  "display": "Razer",
+  "family": "Robot Wars",
+  "tagline": "A hooked silver beak sits above an intricate ribbed silhouette.",
+  "source": "https://www.youtube.com/watch?v=1tt7ej_W8UQ",
+  "actions": [
+    {
+      "key": "Q",
+      "node": "crush_arm",
+      "kind": "swing",
+      "axis": "Y",
+      "amplitude": 72,
+      "label": "Crush-arm animation"
+    }
+  ],
+  "root": "RosterRoot",
+  "formats": [
+    "blend",
+    "glb",
+    "fbx"
+  ],
+  "blender_axes": {
+    "forward": "+X",
+    "left": "+Y",
+    "up": "+Z"
+  },
+  "frames": [
+    1,
+    96
+  ],
+  "fps": 24,
+  "tracks": {
+    "crush_arm": {
+      "axis": "Y",
+      "keys_degrees": [
+        [
+          1,
+          -63
+        ],
+        [
+          16,
+          -63
+        ],
+        [
+          33,
+          8
+        ],
+        [
+          50,
+          9
+        ],
+        [
+          63,
+          9
+        ],
+        [
+          90,
+          -63
+        ],
+        [
+          96,
+          -63
+        ]
+      ]
+    }
+  },
+  "bounds": {
+    "min": [
+      -0.699999988079071,
+      -0.46227002143859863,
+      0.0010000000474974513
+    ],
+    "max": [
+      0.8959095478057861,
+      0.46227002143859863,
+      1.4281928539276123
+    ]
+  },
+  "part_count": 11,
+  "nominal_scale": "Approximate game art units",
+  "english_controls": "KEYBOARD_CONTROLS.md"
+}

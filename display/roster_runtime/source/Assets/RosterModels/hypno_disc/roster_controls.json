@@ -1,0 +1,20 @@
+{
+  "assetId": "hypno_disc",
+  "displayName": "Hypno-Disc",
+  "maxLinearSpeed": 1,
+  "maxTurnSpeed": 90,
+  "wheelNodes": [
+    "drive_left",
+    "drive_right"
+  ],
+  "actions": [
+    {
+      "key": "Q",
+      "node": "horizontal_disc",
+      "kind": "spin",
+      "axis": "Z",
+      "amplitude": 620,
+      "label": "Horizontal disc"
+    }
+  ]
+}

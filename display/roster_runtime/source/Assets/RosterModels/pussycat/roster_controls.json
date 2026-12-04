@@ -1,0 +1,22 @@
+{
+  "assetId": "pussycat",
+  "displayName": "Pussycat",
+  "maxLinearSpeed": 1,
+  "maxTurnSpeed": 90,
+  "wheelNodes": [
+    "drive_left",
+    "rear_left",
+    "drive_right",
+    "rear_right"
+  ],
+  "actions": [
+    {
+      "key": "Q",
+      "node": "crown_disc",
+      "kind": "spin",
+      "axis": "Y",
+      "amplitude": 340,
+      "label": "Vertical crown disc"
+    }
+  ]
+}

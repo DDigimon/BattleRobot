@@ -1,0 +1,85 @@
+--- a/Assets/Arena/Editor/RosterArenaBuild.cs
++++ b/Assets/Arena/Editor/RosterArenaBuild.cs
+@@ -34,6 +34,8 @@
+         Vector3[] geometry = CollectGeometry(root);
+         arena.SourceVertexCount = geometry.Length;
+         arena.FramingPoints = FramingHull(geometry, arena);
++        var duelGeometry = root.AddComponent<LlmDuelArenaCameraGeometry>();
++        duelGeometry.FramingPoints = FramingHull(geometry, arena, LlmDuelArenaCameraGeometry.ViewOrientation(arena));
+         arena.SolidColliderCount = root.GetComponentsInChildren<Collider>().Count(c => !c.isTrigger);
+         arena.RollerCount = root.GetComponentsInChildren<BattleBoxDeckRoller>().Length;
+         string[] fencePrefixes = { "Barrier_", "Glazing_", "Sill_Reflector_", "Door_", "Top_Box_Beam_",
+@@ -362,11 +364,19 @@
+     static bool FadeNearFence(ArenaRuntime arena, Camera camera)
+     {
+         const float opacity = .28f;
+-        var nearSides = new HashSet<string>(arena.transform.Find("Collision").GetComponentsInChildren<Collider>()
+-            .Where(wall => wall.name.StartsWith("Barrier_", StringComparison.Ordinal)
+-                && Vector3.Dot(Vector3.ProjectOnPlane(wall.bounds.center - arena.ReferenceCenter, Vector3.up),
+-                    Vector3.ProjectOnPlane(camera.transform.position - arena.ReferenceCenter, Vector3.up)) > 0)
++        Vector3 blueSide = Vector3.ProjectOnPlane(camera.transform.position - arena.ReferenceCenter, Vector3.up);
++        var walls = arena.transform.Find("Collision").GetComponentsInChildren<Collider>()
++            .Where(wall => wall.name.StartsWith("Barrier_", StringComparison.Ordinal)).ToArray();
++        HashSet<string> NearSides(Vector3 cameraSide) => new HashSet<string>(walls
++            .Where(wall => Vector3.Dot(Vector3.ProjectOnPlane(wall.bounds.center - arena.ReferenceCenter, Vector3.up), cameraSide) > 0)
+             .Select(wall => wall.name.Substring("Barrier_".Length)));
++        bool IsNear(string name, HashSet<string> sides) =>
++            sides.Any(side => name.EndsWith("_" + side, StringComparison.Ordinal))
++            || name.StartsWith("Corner_", StringComparison.Ordinal)
++                && sides.Any(side => name.Substring(name.LastIndexOf('_') + 1).Contains(side.Substring(0, 1)));
++        var blueNear = NearSides(blueSide);
++        var redNear = NearSides(-blueSide);
++        var duelFences = new List<LlmDuelArenaCameraGeometry.Fence>();
+         var materials = new Dictionary<Material, Material>();
+         string[] prefixes = { "Barrier_", "Glazing_", "Sill_Reflector_", "Door_", "Top_Box_Beam_",
+             "Top_Beam_Edge_", "Column_Shoe_", "Lower_Kickrail_", "Kickrail_", "Corner_" };
+@@ -374,13 +384,13 @@
+         foreach (MeshRenderer renderer in arena.transform.Find("Visuals").GetComponentsInChildren<MeshRenderer>(true)) {
+             string name = renderer.name;
+             if (!prefixes.Any(prefix => name.StartsWith(prefix, StringComparison.Ordinal))) continue;
+-            bool near = nearSides.Any(side => name.EndsWith("_" + side, StringComparison.Ordinal))
+-                || name.StartsWith("Corner_", StringComparison.Ordinal)
+-                    && nearSides.Any(side => name.Substring(name.LastIndexOf('_') + 1).Contains(side.Substring(0, 1)));
+-            if (!near) continue;
+-            Material[] assigned = renderer.sharedMaterials;
++            bool nearBlue = IsNear(name, blueNear);
++            bool nearRed = IsNear(name, redNear);
++            if (!nearBlue && !nearRed) continue;
++            Material[] originalMaterials = renderer.sharedMaterials;
++            Material[] assigned = (Material[])originalMaterials.Clone();
+             for (int i = 0; i < assigned.Length; i++) {
+-                Material original = assigned[i];
++                Material original = originalMaterials[i];
+                 if (original == null) continue;
+                 if (!materials.TryGetValue(original, out Material faded)) {
+                     string path = Folder + "/Near Fence " + original.name.Replace('/', '_') + ".mat";
+@@ -403,16 +413,23 @@
+                 }
+                 assigned[i] = faded;
+             }
+-            renderer.sharedMaterials = assigned; count++;
+-        }
++            if (nearBlue) { renderer.sharedMaterials = assigned; count++; }
++            if (nearBlue != nearRed) duelFences.Add(new LlmDuelArenaCameraGeometry.Fence {
++                Renderer = renderer,
++                BlueMaterials = nearBlue ? assigned : originalMaterials,
++                RedMaterials = nearRed ? assigned : originalMaterials
++            });
++        }
++        arena.GetComponent<LlmDuelArenaCameraGeometry>().Fences = duelFences.ToArray();
+         arena.NearFenceTransparentRendererCount = count; arena.NearFenceOpacity = opacity;
+-        return nearSides.Count == 2 && count > 0 && materials.Values.All(material => material.color.a <= .3f
++        return blueNear.Count == 2 && redNear.Count == 2 && count > 0 && duelFences.Count > 0
++            && materials.Values.All(material => material.color.a <= .3f
+             && material.renderQueue == (int)RenderQueue.Transparent);
+     }
+ 
+-    static Vector3[] FramingHull(Vector3[] world, ArenaRuntime arena)
+-    {
+-        Quaternion inverse = Quaternion.Inverse(arena.ViewOrientation());
++    static Vector3[] FramingHull(Vector3[] world, ArenaRuntime arena, Quaternion? orientation = null)
++    {
++        Quaternion inverse = Quaternion.Inverse(orientation ?? arena.ViewOrientation());
+         Vector3[] local = Array.ConvertAll(world, p => inverse * (p - arena.ReferenceCenter));
+         var chosen = new HashSet<int>();
+         foreach (int axis in new[] { 0, 1 }) {

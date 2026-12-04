@@ -1,0 +1,24 @@
+{
+  "assetId": "behemoth",
+  "displayName": "Behemoth",
+  "maxLinearSpeed": 1,
+  "maxTurnSpeed": 90,
+  "wheelNodes": [
+    "drive_left",
+    "front_left",
+    "rear_left",
+    "drive_right",
+    "front_right",
+    "rear_right"
+  ],
+  "actions": [
+    {
+      "key": "Q",
+      "node": "lifting_scoop",
+      "kind": "swing",
+      "axis": "Y",
+      "amplitude": -49,
+      "label": "Lift the scoop"
+    }
+  ]
+}
