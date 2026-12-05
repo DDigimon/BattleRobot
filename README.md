@@ -6,6 +6,13 @@ DG Robot War is a Unity robot battle simulation with a web interface and LLM des
 - [Display and Unity setup](display/README.md)
 - [Battle rules](RULE.md)
 
+## Test a new model
+
+[Run the parts-direct design benchmark](design_benchmark/README.md) with
+your own tool-calling model endpoint. The guide covers building and
+starting the Linux simulator, connecting a model, and reviewing the
+three designs, trial traces, and final selection.
+
 ## Data and assets
 
 The companion Hugging Face dataset contains 68 match trajectories from the
